@@ -645,9 +645,46 @@ test("Capacitor origin uses credentialed HTTPS CORS and secure session cookies",
             body: JSON.stringify(accountRegistration("mobile@example.com", "Mobile App Bakery"))
         });
         assert.equal(response.status, 201);
+        const registrationResult = await response.json();
         assert.match(response.headers.get("set-cookie"), /SameSite=None/);
         assert.match(response.headers.get("set-cookie"), /Secure/);
         assert.match(response.headers.get("set-cookie"), /HttpOnly/);
+        assert.equal(response.headers.get("access-control-allow-origin"), "https://localhost");
+        assert.equal(response.headers.get("access-control-allow-credentials"), "true");
+
+        const cookie = response.headers.get("set-cookie").split(";")[0];
+        const profile = await fetch(`${mobileUrl}/api/auth/me`, {
+            headers: { Origin: "https://localhost", Cookie: cookie }
+        });
+        assert.equal(profile.status, 200);
+        assert.deepEqual(await profile.json(), {
+            authenticated: true,
+            account: { email: "mobile@example.com" },
+            business: {
+                id: registrationResult.business.id,
+                businessName: "Mobile App Bakery"
+            }
+        });
+
+        const login = await fetch(`${mobileUrl}/api/auth/login`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Origin: "https://localhost"
+            },
+            body: JSON.stringify({ email: "mobile@example.com", password: "test-password-long-123" })
+        });
+        assert.equal(login.status, 200);
+        assert.match(login.headers.get("set-cookie"), /SameSite=None/);
+        assert.match(login.headers.get("set-cookie"), /Secure/);
+
+        const logout = await fetch(`${mobileUrl}/api/auth/logout`, {
+            method: "POST",
+            headers: { Origin: "https://localhost", Cookie: login.headers.get("set-cookie").split(";")[0] }
+        });
+        assert.equal(logout.status, 200);
+        assert.match(logout.headers.get("set-cookie"), /Max-Age=0/);
+        assert.equal(logout.headers.get("access-control-allow-credentials"), "true");
 
         const rejected = await fetch(`${mobileUrl}/api/auth/register`, {
             method: "OPTIONS",

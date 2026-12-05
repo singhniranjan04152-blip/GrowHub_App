@@ -23,7 +23,7 @@ SQLite is created at `data/growhub.sqlite3` on first run. Existing Grow Hub SQLi
 
 The Android app packages the existing static HTML, CSS and JavaScript locally; there is no separate frontend compilation step. The Node.js server and SQLite database stay hosted separately and are not included in the APK.
 
-Before building, set `window.GROWHUB_API_BASE_URL` in `frontend/growhub-api.js` to the exact HTTPS origin of your deployed backend. The checked-in value is intentionally empty until the backend is deployed. On that backend, set `GROWHUB_ALLOWED_ORIGINS` to `https://localhost` so the Capacitor WebView can make credentialed requests. This exact-origin allowlist enables HTTPS CORS and secure, HttpOnly session cookies; do not use `*`.
+The app is configured to use `https://grow-hub-w58g.onrender.com` through `window.GROWHUB_API_BASE_URL` in `frontend/growhub-api.js`. The live service has been verified to allow credentialed requests from the exact Capacitor origin `https://localhost`; health, schemes, banks, promotions and assistant requests responded successfully. The assistant currently uses Grow Hub Local AI; no external AI provider is configured. Keep `GROWHUB_ALLOWED_ORIGINS=https://localhost` set in the Render service and store any optional provider keys there, never in the app.
 
 Requirements: Node.js 22.5–24, JDK 21, Android Studio, Android SDK Platform 35 or newer, and Android SDK Build-Tools. Set Android Studio's **Gradle JDK** to JDK 21 before building. Install dependencies and synchronize the local web assets/plugins:
 

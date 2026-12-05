@@ -11,3 +11,5 @@ services:
         value: 0.0.0.0
       - key: NODE_ENV
         value: production
+      - key: GROWHUB_ALLOWED_ORIGINS
+        value: https://localhost

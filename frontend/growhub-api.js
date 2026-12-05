@@ -1,5 +1,5 @@
 (() => {
-    window.GROWHUB_API_BASE_URL = "";
+    window.GROWHUB_API_BASE_URL = "https://grow-hub-w58g.onrender.com";
     const configuredOrigin = (window.GROWHUB_API_BASE_URL || "").trim();
     let apiOrigin = "";
 

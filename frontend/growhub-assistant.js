@@ -187,7 +187,7 @@
             try {
                 result = await response.json();
             } catch {
-                throw new Error("Grow Hub returned an unreadable response. Check the local server.");
+                throw new Error("Grow Hub returned an unreadable response. Check the hosted backend connection.");
             }
             if (!response.ok) throw new Error(result.error || words[language].error);
             waitingMessage.textContent = result.mode === "local" || result.mode === "guided"
@@ -199,7 +199,7 @@
             appendPromptButtons(suggestions, result.suggestions || []);
         } catch (error) {
             waitingMessage.textContent = error instanceof TypeError
-                ? "Cannot reach Grow Hub. Start the Node.js server with npm start, then try again."
+                ? "Cannot reach Grow Hub's hosted backend. Check your internet connection and verify that it allows the Android app origin (https://localhost)."
                 : error.message;
         } finally {
             waiting = false;
