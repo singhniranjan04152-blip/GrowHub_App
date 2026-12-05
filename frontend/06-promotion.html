@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Promotion | Grow Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* Navbar */
+        nav {
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #374151;
+            margin-left: 25px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* Main */
+        .container {
+            width: 86%;
+            max-width: 1150px;
+            margin: 45px auto;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .intro h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .promotion-hub {
+            display: grid;
+            grid-template-columns: minmax(260px, 0.85fr) minmax(320px, 1.15fr);
+            gap: 22px;
+            margin: 35px 0 55px;
+            align-items: start;
+        }
+
+        .promotion-auth,
+        .publisher-panel,
+        .promotion-board {
+            background: white;
+            border: 1px solid #e4e8ef;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 24px rgba(17, 24, 39, 0.05);
+        }
+
+        .promotion-auth[hidden],
+        .publisher-panel[hidden] {
+            display: none;
+        }
+
+        .promotion-auth,
+        .publisher-panel {
+            grid-column: 1 / -1;
+        }
+
+        .promotion-auth h2,
+        .publisher-panel h2,
+        .promotion-board h2 {
+            margin-bottom: 9px;
+            font-size: 23px;
+        }
+
+        .promotion-auth > p,
+        .publisher-panel > p,
+        .promotion-board > p {
+            color: #6b7280;
+            line-height: 1.55;
+            margin-bottom: 16px;
+        }
+
+        .promotion-form,
+        .promotion-login {
+            display: grid;
+            gap: 13px;
+        }
+
+        .promotion-form label,
+        .promotion-login label {
+            display: grid;
+            gap: 6px;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .promotion-form input,
+        .promotion-form select,
+        .promotion-form textarea,
+        .promotion-login input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: white;
+            color: #1f2937;
+            font: inherit;
+        }
+
+        .promotion-form textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        .promotion-form button,
+        .promotion-login button,
+        .promotion-post button {
+            border: 0;
+            border-radius: 8px;
+            padding: 11px 16px;
+            background: #2563eb;
+            color: white;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .promotion-form button:hover,
+        .promotion-login button:hover,
+        .promotion-post button:hover {
+            background: #1d4ed8;
+        }
+
+        .promotion-form button:disabled,
+        .promotion-login button:disabled,
+        .promotion-post button:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .promotion-status {
+            min-height: 1.4em;
+            color: #374151;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .promotion-privacy {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .promotion-account {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .promotion-account p {
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .promotion-account button,
+        .promotion-post .remove-promotion {
+            padding: 8px 11px;
+            background: #fff;
+            border: 1px solid #d1d5db;
+            color: #374151;
+        }
+
+        .promotion-account button:hover,
+        .promotion-post .remove-promotion:hover {
+            background: #f3f4f6;
+        }
+
+        .promotion-board {
+            margin-top: 0;
+        }
+
+        .promotion-ideas-heading {
+            margin-top: 55px;
+        }
+
+        .promotion-board-heading {
+            margin-bottom: 18px;
+        }
+
+        .promotion-feed {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .promotion-post {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+            padding: 20px;
+            border: 1px solid #e4e8ef;
+            border-radius: 13px;
+            background: #fbfcff;
+        }
+
+        .promotion-post h3 {
+            overflow-wrap: anywhere;
+            font-size: 19px;
+        }
+
+        .promotion-post p {
+            color: #4b5563;
+            line-height: 1.55;
+            overflow-wrap: anywhere;
+        }
+
+        .promotion-post .promotion-business {
+            color: #1d4ed8;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .promotion-post .promotion-category {
+            align-self: flex-start;
+            padding: 5px 9px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .promotion-post footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: auto;
+            padding-top: 8px;
+            background: transparent;
+            color: inherit;
+            text-align: left;
+            padding-bottom: 0;
+        }
+
+        .promotion-post footer a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 38px;
+            padding: 8px 11px;
+            border: 1px solid #2563eb;
+            border-radius: 8px;
+            color: #1d4ed8;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .promotion-post footer a:hover {
+            background: #eff6ff;
+        }
+
+        .promotion-post .remove-promotion {
+            align-self: flex-start;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        body.growhub-dark .promotion-auth,
+        body.growhub-dark .publisher-panel,
+        body.growhub-dark .promotion-board,
+        body.growhub-dark .promotion-post {
+            background: #1f2937;
+            border-color: #475569;
+        }
+
+        body.growhub-dark .promotion-auth h2,
+        body.growhub-dark .publisher-panel h2,
+        body.growhub-dark .promotion-board h2,
+        body.growhub-dark .promotion-post h3,
+        body.growhub-dark .promotion-post p,
+        body.growhub-dark .promotion-form label,
+        body.growhub-dark .promotion-login label {
+            color: #e5e7eb;
+        }
+
+        body.growhub-dark .promotion-account button,
+        body.growhub-dark .promotion-post .remove-promotion {
+            background: #374151;
+            border-color: #64748b;
+            color: #e5e7eb;
+        }
+
+        /* Promotion Grid */
+        .promotion-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .promotion-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .promotion-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .icon {
+            width: 55px;
+            height: 55px;
+            background: #eff6ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .promotion-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .promotion-card p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .promotion-card button {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 10px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .promotion-card button:hover {
+            background: #1d4ed8;
+        }
+
+        /* Promotion Plan */
+        .plan {
+            margin-top: 45px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+        }
+
+        .plan h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .step-number {
+            width: 42px;
+            height: 42px;
+            background: #2563eb;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .step p {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* Tip */
+        .tip {
+            margin-top: 40px;
+            background: #ecfdf5;
+            border-left: 5px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .tip h3 {
+            color: #047857;
+            margin-bottom: 8px;
+        }
+
+        .tip p {
+            color: #065f46;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Back */
+        .back-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #111827;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background: #374151;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            color: #d1d5db;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .promotion-hub {
+                grid-template-columns: 1fr;
+            }
+
+            .promotion-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                height: auto;
+                padding: 18px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .promotion-grid,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .promotion-feed {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .promotion-auth,
+            .publisher-panel,
+            .promotion-board {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="growhub-preferences.css">
+    <link rel="stylesheet" href="growhub-assistant.css">
+    <script src="growhub-api.js"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+
+        <div class="logo">
+            Grow Hub
+        </div>
+
+        <div>
+            <a href="00-index.html">Home</a>
+            <a href="01-sector.html">Support</a>
+            <a href="07-community.html">Community</a>
+            <a href="08-registration.html">Register</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <h1>Promote Your Business</h1>
+
+        <p>
+            Discover simple and practical ways to make your business
+            visible, attract customers and build a strong local presence.
+        </p>
+
+    </section>
+
+
+    <!-- Main -->
+    <div class="container">
+
+        <div class="intro">
+
+            <h2>Local Business Promotion Board</h2>
+
+            <p>
+                Share your products, services and offers with customers.
+                Promotions are public; your private account details are not shown.
+            </p>
+
+        </div>
+
+        <section class="promotion-hub" aria-label="Publish and manage promotions">
+            <section class="promotion-auth" id="promotionAuth">
+                <h2>Sign in to promote your business</h2>
+                <p>Use your Grow Hub business account to publish and manage promotions.</p>
+                <form class="promotion-login" id="promotionLoginForm">
+                    <label for="promotionLoginEmail">Email address
+                        <input type="email" id="promotionLoginEmail" autocomplete="username" maxlength="254" required>
+                    </label>
+                    <label for="promotionLoginPassword">Password
+                        <input type="password" id="promotionLoginPassword" autocomplete="current-password" required>
+                    </label>
+                    <button type="submit" id="promotionLoginButton">Sign In</button>
+                    <p class="promotion-status" id="promotionAuthStatus" role="status" aria-live="polite"></p>
+                </form>
+                <p>New to Grow Hub? <a href="08-registration.html">Register your business</a> first.</p>
+            </section>
+
+            <section class="publisher-panel" id="publisherPanel" hidden>
+                <div class="promotion-account">
+                    <div>
+                        <strong id="promotionBusinessName"></strong>
+                        <p id="promotionAccountEmail"></p>
+                    </div>
+                    <button type="button" id="promotionLogoutButton">Sign Out</button>
+                </div>
+                <h2>Create a promotion</h2>
+                <p>Write a clear, honest announcement. You can remove it any time.</p>
+                <form class="promotion-form" id="promotionForm">
+                    <label for="promotionCategory">Promotion type
+                        <select id="promotionCategory" required>
+                            <option value="Product">Product</option>
+                            <option value="Service">Service</option>
+                            <option value="Offer">Offer</option>
+                            <option value="Announcement">Announcement</option>
+                        </select>
+                    </label>
+                    <label for="promotionTitle">Headline
+                        <input type="text" id="promotionTitle" maxlength="100" required placeholder="e.g. Handmade festive gift boxes">
+                    </label>
+                    <label for="promotionMessage">Details
+                        <textarea id="promotionMessage" maxlength="1000" required placeholder="What are you offering, and how can customers benefit?"></textarea>
+                    </label>
+                    <label for="promotionActionUrl">Website or order link (optional)
+                        <input type="url" id="promotionActionUrl" maxlength="300" placeholder="https://your-business.example">
+                    </label>
+                    <p class="promotion-privacy">Your headline, details, business name, sector and city will be public. Do not include private phone, email, payment or identity details.</p>
+                    <button type="submit" id="publishPromotionButton">Publish Promotion</button>
+                    <p class="promotion-status" id="publishPromotionStatus" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </section>
+
+        <section class="promotion-board" aria-labelledby="promotionBoardTitle">
+            <div class="promotion-board-heading">
+                <h2 id="promotionBoardTitle">Promotions from local businesses</h2>
+                <p>Discover products, services and offers shared by Grow Hub businesses.</p>
+            </div>
+            <div class="promotion-feed" id="promotionFeed" aria-live="polite"></div>
+            <p class="promotion-status" id="promotionFeedStatus" role="status" aria-live="polite">Loading promotions...</p>
+        </section>
+
+        <div class="intro promotion-ideas-heading">
+
+            <h2>Explore promotion ideas</h2>
+
+            <p>
+                Choose a practical way to reach more customers and build trust.
+            </p>
+
+        </div>
+
+
+        <!-- Promotion Cards -->
+        <div class="promotion-grid">
+
+
+            <div class="promotion-card">
+
+                <div class="icon">📱</div>
+
+                <h3>Social Media Marketing</h3>
+
+                <p>
+                    Use platforms such as Instagram, Facebook and WhatsApp
+                    to showcase products and connect with customers.
+                </p>
+
+                <button onclick="showTip('Social Media Marketing')">
+                    Get Tips
+                </button>
+
+            </div>
+
+
+            <div class="promotion-card">
+
+                <div class="icon">📍</div>
+
+                <h3>Local Visibility</h3>
+
+                <p>
+                    Improve your local presence so nearby customers can
+                    easily discover your business and products.
+                </p>
+
+                <button onclick="showTip('Local Visibility')">
+                    Get Tips
+                </button>
+
+            </div>
+
+
+            <div class="promotion-card">
+
+                <div class="icon">⭐</div>
+
+                <h3>Customer Reviews</h3>
+
+                <p>
+                    Encourage satisfied customers to leave genuine reviews
+                    and build trust with new customers.
+                </p>
+
+                <button onclick="showTip('Customer Reviews')">
+                    Get Tips
+                </button>
+
+            </div>
+
+
+            <div class="promotion-card">
+
+                <div class="icon">🎁</div>
+
+                <h3>Offers & Discounts</h3>
+
+                <p>
+                    Create attractive offers, bundles and loyalty benefits
+                    to encourage customers to purchase again.
+                </p>
+
+                <button onclick="showTip('Offers & Discounts')">
+                    Get Tips
+                </button>
+
+            </div>
+
+
+            <div class="promotion-card">
+
+                <div class="icon">🌐</div>
+
+                <h3>Online Presence</h3>
+
+                <p>
+                    Create a professional online presence through a website,
+                    business profile and digital contact information.
+                </p>
+
+                <button onclick="showTip('Online Presence')">
+                    Get Tips
+                </button>
+
+            </div>
+
+
+            <div class="promotion-card">
+
+                <div class="icon">🤝</div>
+
+                <h3>Business Networking</h3>
+
+                <p>
+                    Connect with other businesses, suppliers and potential
+                    partners to create new opportunities.
+                </p>
+
+                <button onclick="showTip('Business Networking')">
+                    Get Tips
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Simple Promotion Plan -->
+        <div class="plan">
+
+            <h2>Simple Promotion Plan</h2>
+
+            <div class="steps">
+
+                <div class="step">
+
+                    <div class="step-number">1</div>
+
+                    <h3>Build Presence</h3>
+
+                    <p>
+                        Create a clear business identity and online presence.
+                    </p>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-number">2</div>
+
+                    <h3>Reach Customers</h3>
+
+                    <p>
+                        Promote your products where your target customers are.
+                    </p>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-number">3</div>
+
+                    <h3>Build Trust</h3>
+
+                    <p>
+                        Provide good service and encourage genuine customer feedback.
+                    </p>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-number">4</div>
+
+                    <h3>Grow</h3>
+
+                    <p>
+                        Track what works and invest more in successful methods.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Tip -->
+        <div class="tip">
+
+            <h3>💡 Business Tip</h3>
+
+            <p>
+                You do not always need a large advertising budget.
+                A strong local presence, good customer service,
+                referrals and consistent online activity can help a
+                small business grow gradually.
+            </p>
+
+        </div>
+
+
+        <!-- Back -->
+        <div class="back-section">
+
+            <a href="01-sector.html" class="back-btn">
+                ← Back to Business Support
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <script>
+        const promotionAuth = document.getElementById("promotionAuth");
+        const publisherPanel = document.getElementById("publisherPanel");
+        const promotionLoginForm = document.getElementById("promotionLoginForm");
+        const promotionForm = document.getElementById("promotionForm");
+        const promotionFeed = document.getElementById("promotionFeed");
+        const promotionFeedStatus = document.getElementById("promotionFeedStatus");
+        const promotionAuthStatus = document.getElementById("promotionAuthStatus");
+        const publishPromotionStatus = document.getElementById("publishPromotionStatus");
+        const promotionLoginButton = document.getElementById("promotionLoginButton");
+        const publishPromotionButton = document.getElementById("publishPromotionButton");
+
+        async function apiRequest(path, options = {}) {
+            const response = await window.growHubApiFetch(path, {
+                cache: "no-store",
+                ...options,
+                headers: {
+                    ...(options.body ? { "Content-Type": "application/json" } : {}),
+                    ...options.headers
+                }
+            });
+            let result;
+            try {
+                result = await response.json();
+            } catch {
+                throw new Error("The server returned an unreadable response. Check Grow Hub and try again.");
+            }
+            if (!response.ok) {
+                const error = new Error(result.error || "The request could not be completed.");
+                error.details = result.details;
+                throw error;
+            }
+            return result;
+        }
+
+        function showSignedOut(message = "") {
+            promotionAuth.hidden = false;
+            publisherPanel.hidden = true;
+            promotionAuthStatus.textContent = message;
+        }
+
+        function addTextElement(parent, tagName, className, text) {
+            const element = document.createElement(tagName);
+            if (className) element.className = className;
+            element.textContent = text;
+            parent.append(element);
+            return element;
+        }
+
+        function renderPromotions(promotions) {
+            promotionFeed.replaceChildren();
+            if (!promotions.length) {
+                promotionFeedStatus.textContent = "No promotions have been published yet. Sign in to share the first one.";
+                return;
+            }
+            promotionFeedStatus.textContent = "";
+
+            for (const promotion of promotions) {
+                const card = document.createElement("article");
+                card.className = "promotion-post";
+                addTextElement(card, "span", "promotion-category", promotion.category);
+                addTextElement(card, "h3", "", promotion.title);
+                addTextElement(card, "p", "promotion-business",
+                    `${promotion.businessName} · ${[promotion.city, promotion.state].filter(Boolean).join(", ")}`);
+                addTextElement(card, "p", "", promotion.message);
+                const date = new Date(promotion.createdAt);
+                if (!Number.isNaN(date.getTime())) {
+                    addTextElement(card, "p", "promotion-privacy",
+                        `Shared ${date.toLocaleDateString()}`);
+                }
+
+                const actions = document.createElement("footer");
+                const communityLink = document.createElement("a");
+                communityLink.href = "07-community.html";
+                communityLink.textContent = "Connect through Grow Hub";
+                actions.append(communityLink);
+                if (promotion.actionUrl) {
+                    const websiteLink = document.createElement("a");
+                    websiteLink.href = promotion.actionUrl;
+                    websiteLink.target = "_blank";
+                    websiteLink.rel = "noopener noreferrer";
+                    websiteLink.textContent = "Visit website";
+                    actions.append(websiteLink);
+                }
+                card.append(actions);
+
+                if (promotion.isMine) {
+                    const removeButton = document.createElement("button");
+                    removeButton.type = "button";
+                    removeButton.className = "remove-promotion";
+                    removeButton.textContent = "Remove my promotion";
+                    removeButton.addEventListener("click", async () => {
+                        removeButton.disabled = true;
+                        promotionFeedStatus.textContent = "Removing promotion...";
+                        try {
+                            await apiRequest(`/api/promotions/${encodeURIComponent(promotion.id)}`, {
+                                method: "DELETE"
+                            });
+                            await loadPromotions();
+                        } catch (error) {
+                            promotionFeedStatus.textContent = error.message;
+                            removeButton.disabled = false;
+                        }
+                    });
+                    card.append(removeButton);
+                }
+                promotionFeed.append(card);
+            }
+        }
+
+        async function loadPromotions() {
+            promotionFeedStatus.textContent = "Loading promotions...";
+            try {
+                const result = await apiRequest("/api/promotions");
+                renderPromotions(result.promotions);
+            } catch (error) {
+                promotionFeed.replaceChildren();
+                promotionFeedStatus.textContent = `Could not load promotions: ${error.message}`;
+            }
+        }
+
+        async function loadCurrentAccount() {
+            try {
+                const result = await apiRequest("/api/auth/me");
+                if (!result.authenticated || !result.business) {
+                    showSignedOut();
+                    return;
+                }
+                promotionAuth.hidden = true;
+                publisherPanel.hidden = false;
+                document.getElementById("promotionBusinessName").textContent =
+                    result.business.businessName;
+                document.getElementById("promotionAccountEmail").textContent =
+                    result.account.email;
+            } catch (error) {
+                showSignedOut(error instanceof TypeError
+                    ? "Cannot reach Grow Hub. Start the server with npm start, then reload this page."
+                    : error.message);
+            }
+        }
+
+        promotionLoginForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            promotionLoginButton.disabled = true;
+            promotionAuthStatus.textContent = "Signing in...";
+            try {
+                await apiRequest("/api/auth/login", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        email: document.getElementById("promotionLoginEmail").value.trim(),
+                        password: document.getElementById("promotionLoginPassword").value
+                    })
+                });
+                promotionLoginForm.reset();
+                await loadCurrentAccount();
+            } catch (error) {
+                promotionAuthStatus.textContent = error.message;
+            } finally {
+                promotionLoginButton.disabled = false;
+            }
+        });
+
+        promotionForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            publishPromotionButton.disabled = true;
+            publishPromotionStatus.textContent = "Publishing...";
+            try {
+                const result = await apiRequest("/api/promotions", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        category: document.getElementById("promotionCategory").value,
+                        title: document.getElementById("promotionTitle").value,
+                        message: document.getElementById("promotionMessage").value,
+                        actionUrl: document.getElementById("promotionActionUrl").value
+                    })
+                });
+                promotionForm.reset();
+                publishPromotionStatus.textContent = result.message;
+                await loadPromotions();
+            } catch (error) {
+                publishPromotionStatus.textContent = error.details?.length
+                    ? `${error.message} ${error.details.join(" ")}`
+                    : error.message;
+            } finally {
+                publishPromotionButton.disabled = false;
+            }
+        });
+
+        document.getElementById("promotionLogoutButton").addEventListener("click", async (event) => {
+            const button = event.currentTarget;
+            button.disabled = true;
+            promotionAuthStatus.textContent = "";
+            try {
+                await apiRequest("/api/auth/logout", { method: "POST", body: "{}" });
+                showSignedOut("You have signed out.");
+                await loadPromotions();
+            } catch (error) {
+                publishPromotionStatus.textContent = error.message;
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+        function showTip(topic) {
+            const messages = {
+                "Social Media Marketing": "Post regularly with clear product photos, useful details, and a direct way for customers to order. Reply to questions promptly.",
+                "Local Visibility": "Keep your business name, city, opening hours and directions consistent wherever customers search for you.",
+                "Customer Reviews": "Ask real customers for honest feedback after a purchase. Never buy or write fake reviews.",
+                "Offers & Discounts": "State the offer, dates, eligibility and any limits clearly so customers know exactly what they will receive.",
+                "Online Presence": "Keep your website and business links current, mobile-friendly and easy to use.",
+                "Business Networking": "Connect with nearby businesses and suppliers and propose a specific, mutually useful collaboration."
+            };
+            const tip = document.querySelector(".tip");
+            tip.querySelector("h3").textContent = `💡 ${topic}`;
+            tip.querySelector("p").textContent = messages[topic] ||
+                "Choose one clear promotion goal, share it with the right customers, and track the response.";
+            tip.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        loadPromotions();
+        loadCurrentAccount();
+
+    </script>
+
+    <script src="growhub-preferences.js"></script>
+    <script src="growhub-assistant.js"></script>
+</body>
+</html>

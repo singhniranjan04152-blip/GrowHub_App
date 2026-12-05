@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register Business | Grow Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* Navbar */
+        nav {
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #374151;
+            margin-left: 25px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* Main */
+        .container {
+            width: 90%;
+            max-width: 1050px;
+            margin: 45px auto;
+        }
+
+        .registration-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* Benefits */
+        .info-box {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .info-box h2 {
+            margin-bottom: 12px;
+        }
+
+        .info-box > p {
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .benefit {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .benefit-icon {
+            min-width: 45px;
+            height: 45px;
+            background: #eff6ff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .benefit h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .benefit p {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* Form */
+        .form-box {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .form-box h2 {
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 18px;
+        }
+
+        .form-section-title {
+            margin: 20px 0 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2563eb;
+        }
+
+        .form-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+            padding: 0;
+        }
+
+        .form-group textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Privacy */
+        .privacy {
+            margin-top: 18px;
+            padding: 13px;
+            background: #f9fafb;
+            border-radius: 8px;
+            color: #6b7280;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        #registrationStatus {
+            margin-top: 14px;
+            color: #1f2937;
+            font-size: 14px;
+        }
+
+        /* Back */
+        .back-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #111827;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background: #374151;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            color: #d1d5db;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+
+            .registration-layout {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 0 4%;
+            }
+
+            nav a {
+                margin-left: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            nav {
+                height: auto;
+                padding: 18px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .form-box,
+            .info-box {
+                padding: 25px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="growhub-preferences.css">
+    <link rel="stylesheet" href="growhub-assistant.css">
+    <script src="growhub-api.js"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+
+        <div class="logo">
+            Grow Hub
+        </div>
+
+        <div>
+            <a href="00-index.html">Home</a>
+            <a href="01-sector.html">Support</a>
+            <a href="07-community.html">Community / Login</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <h1>Register Your Business</h1>
+
+        <p>
+            Join the Grow Hub community and connect your business
+            with useful support, opportunities and other businesses.
+        </p>
+
+    </section>
+
+
+    <!-- Main -->
+    <div class="container">
+
+        <div class="registration-layout">
+
+
+            <!-- Information -->
+            <div class="info-box">
+
+                <h2>Why Register?</h2>
+
+                <p>
+                    Create your business profile and become part of a
+                    community designed to help small businesses grow.
+                </p>
+
+
+                <div class="benefit">
+
+                    <div class="benefit-icon">
+                        🤝
+                    </div>
+
+                    <div>
+                        <h3>Connect With Businesses</h3>
+
+                        <p>
+                            Discover other businesses and potential
+                            collaboration opportunities.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="benefit-icon">
+                        💡
+                    </div>
+
+                    <div>
+                        <h3>Discover Opportunities</h3>
+
+                        <p>
+                            Get access to relevant schemes, loans and
+                            business opportunities.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="benefit-icon">
+                        📈
+                    </div>
+
+                    <div>
+                        <h3>Grow Your Business</h3>
+
+                        <p>
+                            Find useful information and practical ways
+                            to improve your business.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="benefit-icon">
+                        🌐
+                    </div>
+
+                    <div>
+                        <h3>Build Your Presence</h3>
+
+                        <p>
+                            Create a basic business profile inside the
+                            Grow Hub community.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Registration Form -->
+            <div class="form-box">
+
+                <h2>Business Details</h2>
+
+                <p class="form-subtitle">
+                    Share your business details to create a useful support profile.
+                    Fields marked * are required.
+                </p>
+
+
+                <form id="registerForm">
+
+                    <h3 class="form-section-title">Owner & Contact</h3>
+
+                    <div class="form-group">
+
+                        <label for="businessName">
+                            Business Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="businessName"
+                            placeholder="Enter business name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ownerEmail">Email Address *</label>
+                        <input type="email" id="ownerEmail" placeholder="you@example.com" autocomplete="email" maxlength="254" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Account Password *</label>
+                        <input type="password" id="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+                        <small>Use at least 12 characters. You will use this password to sign in.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" autocomplete="new-password" minlength="12" maxlength="128" required>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="ownerName">
+                            Owner Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="ownerName"
+                            placeholder="Enter owner name"
+                            required
+                        >
+
+                    </div>
+
+                    <h3 class="form-section-title">Business Profile</h3>
+
+                    <div class="form-group">
+                        <label for="legalStructure">Legal Structure *</label>
+                        <select id="legalStructure" required>
+                            <option value="">Select legal structure</option>
+                            <option value="Sole Proprietorship">Sole Proprietorship</option>
+                            <option value="Partnership">Partnership</option>
+                            <option value="Limited Liability Partnership (LLP)">Limited Liability Partnership (LLP)</option>
+                            <option value="Private Limited Company">Private Limited Company</option>
+                            <option value="One Person Company (OPC)">One Person Company (OPC)</option>
+                            <option value="Public Limited Company">Public Limited Company</option>
+                            <option value="Co-operative">Co-operative</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="mobile">
+                            Mobile Number *
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="mobile"
+                            placeholder="10-digit mobile number"
+                            maxlength="10"
+                            pattern="[6-9][0-9]{9}"
+                            title="Enter a valid 10-digit Indian mobile number."
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="sector">
+                            Business Sector *
+                        </label>
+
+                        <select id="sector" required>
+
+                            <option value="">
+                                Select sector
+                            </option>
+
+                            <option value="Agriculture">
+                                Agriculture
+                            </option>
+
+                            <option value="Manufacturing">
+                                Manufacturing
+                            </option>
+
+                            <option value="Retail">
+                                Retail
+                            </option>
+
+                            <option value="Food & Restaurant">
+                                Food & Restaurant
+                            </option>
+
+                            <option value="Services">
+                                Services
+                            </option>
+
+                            <option value="Technology">
+                                Technology
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="size">
+                            Business Size *
+                        </label>
+
+                        <select id="size" required>
+
+                            <option value="">
+                                Select business size
+                            </option>
+
+                            <option value="Just Starting">
+                                Just Starting
+                            </option>
+
+                            <option value="Small Business">
+                                Small Business
+                            </option>
+
+                            <option value="Growing Business">
+                                Growing Business
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="establishedYear">Year Established</label>
+                        <input type="number" id="establishedYear" min="1900" inputmode="numeric" placeholder="e.g. 2022">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="udyamNumber">Udyam Registration Number</label>
+                        <input type="text" id="udyamNumber" placeholder="UDYAM-XX-00-0000000" maxlength="19" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gstin">GSTIN (if registered)</label>
+                        <input type="text" id="gstin" placeholder="15-character GSTIN" maxlength="15" autocomplete="off">
+                    </div>
+
+                    <h3 class="form-section-title">Business Address</h3>
+
+                    <div class="form-group">
+                        <label for="businessAddress">Street Address</label>
+                        <textarea id="businessAddress" maxlength="250" placeholder="Building, street, area"></textarea>
+                    </div>
+
+                    <div class="form-grid">
+                    <div class="form-group">
+
+                        <label for="location">
+                            City *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            placeholder="Enter city or location"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="state">State / Union Territory *</label>
+                        <select id="state" required>
+                            <option value="">Select state / UT</option>
+                            <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option>
+                            <option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option>
+                            <option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option>
+                            <option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
+                            <option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option>
+                            <option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option>
+                            <option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option>
+                            <option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option>
+                            <option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option>
+                            <option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option>
+                            <option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option>
+                            <option>Lakshadweep</option><option>Puducherry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pincode">PIN Code *</label>
+                        <input type="text" id="pincode" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" placeholder="6-digit PIN code" required>
+                    </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Business Description</label>
+                        <textarea id="description" placeholder="Briefly describe your business..." maxlength="1000"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="website">Business Website (optional)</label>
+                        <input type="url" id="website" placeholder="https://example.com" maxlength="200">
+                    </div>
+
+                    <h3 class="form-section-title">Business Size & Description</h3>
+
+                    <div class="form-grid">
+                    <div class="form-group">
+                        <label for="employeeCount">Number of Employees</label>
+                        <select id="employeeCount">
+                            <option value="">Select range (optional)</option>
+                            <option value="Just me">Just me</option>
+                            <option value="2–5">2–5</option>
+                            <option value="6–10">6–10</option>
+                            <option value="11–50">11–50</option>
+                            <option value="51–250">51–250</option>
+                            <option value="251+">251+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="annualTurnover">Annual Turnover</label>
+                        <select id="annualTurnover">
+                            <option value="">Select range (optional)</option>
+                            <option value="Pre-revenue">Pre-revenue</option>
+                            <option value="Below ₹10 lakh">Below ₹10 lakh</option>
+                            <option value="₹10 lakh–₹1 crore">₹10 lakh–₹1 crore</option>
+                            <option value="₹1–5 crore">₹1–5 crore</option>
+                            <option value="₹5–50 crore">₹5–50 crore</option>
+                            <option value="Above ₹50 crore">Above ₹50 crore</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="initialInvestment">Initial Investment</label>
+                        <select id="initialInvestment">
+                            <option value="">Select range (optional)</option>
+                            <option value="Below ₹1 lakh">Below ₹1 lakh</option>
+                            <option value="₹1–10 lakh">₹1–10 lakh</option>
+                            <option value="₹10–50 lakh">₹10–50 lakh</option>
+                            <option value="₹50 lakh–₹1 crore">₹50 lakh–₹1 crore</option>
+                            <option value="Above ₹1 crore">Above ₹1 crore</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="publicListing" checked disabled>
+                            Show my business name, sector, city and description to signed-in community members.
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="privacyConsent">
+                            <input type="checkbox" id="privacyConsent" required>
+                            I agree that Grow Hub stores my details and shows the profile fields above to signed-in members. My email and phone stay private; members contact me through Grow Hub messages. *
+                        </label>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                    >
+                        Register My Business
+                    </button>
+
+                    <p id="registrationStatus" role="status" aria-live="polite"></p>
+                    <a id="communityLink" href="07-community.html" hidden>Open business community and messages</a>
+
+                    <div class="privacy">
+                        Email, mobile, address, GSTIN, registration identifiers and financial details
+                        are private. Signed-in members can see your business name, sector, city, state
+                        and description to discover local partners. Contact is through private in-app
+                        messages. Do not enter bank, Aadhaar or other sensitive numbers.
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- Back -->
+        <div class="back-section">
+
+            <a href="00-index.html" class="back-btn">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <script>
+        const registerForm = document.getElementById("registerForm");
+        const registrationStatus = document.getElementById("registrationStatus");
+        const registrationButton = registerForm.querySelector('button[type="submit"]');
+        document.getElementById("establishedYear").max = String(new Date().getFullYear());
+
+        async function readApiResponse(response) {
+            try {
+                return await response.json();
+            } catch {
+                throw new Error("The server returned an unreadable response. Check the Node.js server and try again.");
+            }
+        }
+
+        registerForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            registrationStatus.textContent = "";
+            registrationButton.disabled = true;
+            registrationButton.textContent = "Submitting...";
+
+            const mobile = document.getElementById("mobile").value.trim();
+            if (!/^[0-9]{10}$/.test(mobile)) {
+                registrationStatus.textContent = "Please enter a valid 10-digit mobile number.";
+                registrationButton.disabled = false;
+                registrationButton.textContent = "Register My Business";
+                return;
+            }
+            if (document.getElementById("password").value !==
+                document.getElementById("confirmPassword").value) {
+                registrationStatus.textContent = "Password confirmation does not match.";
+                registrationButton.disabled = false;
+                registrationButton.textContent = "Register My Business";
+                return;
+            }
+
+            const payload = {
+                businessName: document.getElementById("businessName").value.trim(),
+                ownerName: document.getElementById("ownerName").value.trim(),
+                mobile,
+                ownerEmail: document.getElementById("ownerEmail").value.trim(),
+                password: document.getElementById("password").value,
+                confirmPassword: document.getElementById("confirmPassword").value,
+                sector: document.getElementById("sector").value,
+                size: document.getElementById("size").value,
+                legalStructure: document.getElementById("legalStructure").value,
+                establishedYear: document.getElementById("establishedYear").value.trim(),
+                udyamNumber: document.getElementById("udyamNumber").value.trim(),
+                gstin: document.getElementById("gstin").value.trim(),
+                businessAddress: document.getElementById("businessAddress").value.trim(),
+                city: document.getElementById("location").value.trim(),
+                state: document.getElementById("state").value,
+                pincode: document.getElementById("pincode").value.trim(),
+                website: document.getElementById("website").value.trim(),
+                employeeCount: document.getElementById("employeeCount").value,
+                annualTurnover: document.getElementById("annualTurnover").value,
+                initialInvestment: document.getElementById("initialInvestment").value,
+                description: document.getElementById("description").value.trim(),
+                privacyConsent: document.getElementById("privacyConsent").checked
+            };
+
+            try {
+                const response = await window.growHubApiFetch("/api/auth/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const result = await readApiResponse(response);
+                if (!response.ok) {
+                    throw new Error(result.details?.join(" ") || result.error || "Registration failed.");
+                }
+
+                registrationStatus.textContent =
+                    "Account created and signed in. Your business profile is visible to signed-in community members. Email and phone stay private.";
+                document.getElementById("communityLink").hidden = false;
+            } catch (error) {
+                registrationStatus.textContent = error instanceof TypeError
+                    ? "Cannot reach Grow Hub. Start the Node.js server with npm start, then try again."
+                    : error.message;
+            } finally {
+                registrationButton.disabled = false;
+                registrationButton.textContent = "Register My Business";
+            }
+        });
+    </script>
+
+    <script src="growhub-preferences.js"></script>
+    <script src="growhub-assistant.js"></script>
+</body>
+</html>

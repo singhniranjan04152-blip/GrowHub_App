@@ -1,0 +1,230 @@
+.growhub-preferences {
+    position: static;
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 6px;
+    margin-left: auto;
+    padding: 0;
+    color: #172033;
+    font: 14px/1.3 Arial, Helvetica, sans-serif;
+}
+
+.growhub-preferences button,
+.growhub-preferences select {
+    min-height: 38px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #fff;
+    color: #172033;
+    font: inherit;
+}
+
+.growhub-preferences button {
+    min-width: 38px;
+    padding: 6px 8px;
+    cursor: pointer;
+}
+
+.growhub-preferences select {
+    min-width: 82px;
+    padding: 6px 20px 6px 8px;
+    cursor: pointer;
+}
+
+nav .growhub-preferences {
+    margin-left: auto;
+}
+
+nav .growhub-preferences + .menu-toggle {
+    margin-left: 0 !important;
+}
+
+.growhub-preferences button:hover,
+.growhub-preferences select:hover {
+    border-color: #2563eb;
+}
+
+.growhub-preferences button:focus-visible,
+.growhub-preferences select:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 2px;
+}
+
+body.growhub-dark {
+    color-scheme: dark;
+    background-color: #111827 !important;
+    color: #e5e7eb !important;
+}
+
+body.growhub-dark h1,
+body.growhub-dark h2,
+body.growhub-dark h3,
+body.growhub-dark h4,
+body.growhub-dark p,
+body.growhub-dark li,
+body.growhub-dark label,
+body.growhub-dark .detail,
+body.growhub-dark .loan-detail,
+body.growhub-dark .form-group,
+body.growhub-dark .info-box,
+body.growhub-dark .register-box,
+body.growhub-dark .notice,
+body.growhub-dark .business-card,
+body.growhub-dark .conversation-list,
+body.growhub-dark .message-thread,
+body.growhub-dark .scheme-card,
+body.growhub-dark .loan-card,
+body.growhub-dark .bank-card,
+body.growhub-dark .benefit,
+body.growhub-dark .plan,
+body.growhub-dark .tip,
+body.growhub-dark .support-card,
+body.growhub-dark .rule-card,
+body.growhub-dark .promotion-card,
+body.growhub-dark .opportunity-card,
+body.growhub-dark .category-card,
+body.growhub-dark .form-box {
+    color: #e5e7eb !important;
+}
+
+body.growhub-dark .navbar,
+body.growhub-dark nav,
+body.growhub-dark .info-box,
+body.growhub-dark .register-box,
+body.growhub-dark .notice,
+body.growhub-dark .business-card,
+body.growhub-dark .conversation-list,
+body.growhub-dark .message-thread,
+body.growhub-dark .detail,
+body.growhub-dark .loan-detail,
+body.growhub-dark .scheme-card,
+body.growhub-dark .loan-card,
+body.growhub-dark .bank-card,
+body.growhub-dark .benefit,
+body.growhub-dark .plan,
+body.growhub-dark .tip,
+body.growhub-dark .support-card,
+body.growhub-dark .rule-card,
+body.growhub-dark .promotion-card,
+body.growhub-dark .opportunity-card,
+body.growhub-dark .category-card,
+body.growhub-dark .form-box,
+body.growhub-dark .filter-box,
+body.growhub-dark .filter-group,
+body.growhub-dark .search-box,
+body.growhub-dark .form-group input,
+body.growhub-dark .form-group select,
+body.growhub-dark .form-group textarea,
+body.growhub-dark input,
+body.growhub-dark select,
+body.growhub-dark textarea {
+    background-color: #1f2937 !important;
+    border-color: #475569 !important;
+    color: #e5e7eb !important;
+}
+
+body.growhub-dark input::placeholder,
+body.growhub-dark textarea::placeholder {
+    color: #aab6c7;
+}
+
+body.growhub-dark button:not(.hero-button):not(.submit-btn):not(.register-btn):not(.nav-button):not(.back-button):not(.back-btn):not(.loan-button):not(.scheme-button):not(.contact-form button):not(#replyForm button):not(.member-bar button):not(.growhub-assistant-toggle):not(.growhub-assistant-close):not(.growhub-assistant-send):not(.growhub-assistant-suggestions button):not(.growhub-assistant-starters button) {
+    border-color: #64748b;
+    background-color: #374151;
+    color: #e5e7eb;
+}
+
+body.growhub-dark a:not(.nav-button):not(.back-button):not(.back-btn):not(.loan-button):not(.scheme-button):not(.opportunity-link) {
+    color: #93c5fd;
+}
+
+body.growhub-dark .logo {
+    color: #e5e7eb !important;
+}
+
+body.growhub-dark .logo span,
+body.growhub-dark .back-button,
+body.growhub-dark .bank-kind {
+    color: #93c5fd !important;
+}
+
+body.growhub-dark .detail,
+body.growhub-dark .loan-detail {
+    background-color: #374151 !important;
+}
+
+body.growhub-dark .scheme-tag,
+body.growhub-dark .loan-type {
+    background: #163827 !important;
+    color: #86efac !important;
+}
+
+body.growhub-dark .detail span,
+body.growhub-dark .loan-detail span {
+    color: #cbd5e1 !important;
+}
+
+body.growhub-dark .growhub-preferences {
+    color: #e5e7eb;
+}
+
+body.growhub-dark .growhub-preferences button,
+body.growhub-dark .growhub-preferences select {
+    border-color: #64748b;
+    background: #111827;
+    color: #e5e7eb;
+}
+
+body.growhub-dark .message-bubble {
+    background: #374151;
+}
+
+body.growhub-dark .message-bubble.sent {
+    background: #1e3a5f;
+}
+
+body.growhub-dark .hero {
+    background:
+        linear-gradient(90deg, #f28c28 0 3px, transparent 3px calc(100% - 3px), #16834b calc(100% - 3px)),
+        linear-gradient(135deg, #29231d, #111827 55%, #14241e);
+}
+
+body.growhub-dark .hero-badge {
+    background: #422f1b;
+    color: #fcd9a5;
+}
+
+body.growhub-dark .hero h1 span {
+    color: #93c5fd;
+}
+
+body.growhub-dark .hero h1 em {
+    color: #86efac;
+}
+
+body.growhub-dark .hero p {
+    color: #d1d5db !important;
+}
+
+body.growhub-dark .hero .independent-note {
+    color: #aeb8c8 !important;
+}
+
+@media (max-width: 480px) {
+    .growhub-preferences {
+        gap: 4px;
+    }
+
+    .growhub-preferences button,
+    .growhub-preferences select {
+        min-height: 34px;
+        font-size: 12px;
+    }
+
+    .growhub-preferences select {
+        min-width: 72px;
+        padding-right: 16px;
+        padding-left: 5px;
+    }
+}

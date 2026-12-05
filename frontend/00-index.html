@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grow Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f9fc;
+            color: #172033;
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            min-height: 72px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            border-bottom: 1px solid #e8ebf0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #1264ff;
+        }
+
+        .logo::after {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            margin-left: 5px;
+            border-radius: 50%;
+            background: #16834b;
+            vertical-align: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #181d25;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #1264ff;
+        }
+
+        .nav-button {
+            text-decoration: none;
+            background: #1264ff;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid #dfe6f1;
+            border-radius: 10px;
+            background: #fff;
+            color: #172033;
+            cursor: pointer;
+            font-size: 22px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: clamp(650px, calc(100svh - 72px), 820px);
+            padding: 70px 7%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            background:
+                linear-gradient(90deg, #f28c28 0 3px, transparent 3px calc(100% - 3px), #16834b calc(100% - 3px)),
+                linear-gradient(135deg, #fff8ef, #ffffff 55%, #f2faf5);
+        }
+
+        .hero-content {
+            max-width: 620px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #fff0dd;
+            color: #9b4f05;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .independent-note {
+            margin-top: 15px;
+            color: #393e49;
+            font-size: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 5vw, 68px);
+            line-height: 1.08;
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: #1264ff;
+        }
+
+        .hero h1 em {
+            color: #16834b;
+            font-style: normal;
+        }
+
+        .hero p {
+            color: #4d576a;
+            font-size: 18px;
+            max-width: 570px;
+            margin-bottom: 32px;
+        }
+
+        .hero-button {
+            border: none;
+            background: #1264ff;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .hero-button:hover {
+            background: #084dcc;
+        }
+
+        .hero-carousel {
+            position: relative;
+            height: min(72vh, 620px);
+            min-height: 500px;
+            overflow: hidden;
+            border-radius: 24px;
+            background: linear-gradient(145deg, #c8d8ee, #17385e);
+            box-shadow: 0 22px 55px rgba(30, 48, 75, 0.2);
+            isolation: isolate;
+        }
+
+        .hero-carousel::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            content: "";
+            background:
+                linear-gradient(180deg, rgba(8, 20, 36, 0.03) 35%, rgba(8, 20, 36, 0.84) 100%),
+                linear-gradient(115deg, rgba(242, 140, 40, 0.14), transparent 42%, rgba(22, 131, 75, 0.18));
+        }
+
+        .hero-carousel img {
+            position: absolute;
+            z-index: -2;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 38%;
+            transition: opacity 0.55s ease, transform 0.8s ease;
+            transform: scale(1);
+        }
+
+        .hero-carousel.is-changing img {
+            opacity: 0.45;
+            transform: scale(1.035);
+        }
+
+        .chakra-mark {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 46px;
+            height: 46px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle, #fff 0 3px, transparent 3.5px),
+                repeating-conic-gradient(#fff 0deg 2deg, transparent 2deg 15deg);
+            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
+        }
+
+        .carousel-copy {
+            position: absolute;
+            right: 24px;
+            bottom: 67px;
+            left: 24px;
+            color: white;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .hero-carousel.is-changing .carousel-copy {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        .carousel-kicker {
+            display: inline-block;
+            margin-bottom: 8px;
+            padding: 5px 9px;
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            border-radius: 20px;
+            background: rgba(12, 26, 43, 0.36);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .carousel-copy h2 {
+            margin-bottom: 5px;
+            font-size: clamp(22px, 2.7vw, 32px);
+            line-height: 1.2;
+        }
+
+        .carousel-copy p {
+            max-width: 500px;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            right: 18px;
+            bottom: 17px;
+            left: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .carousel-credit {
+            max-width: 62%;
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 10px;
+            line-height: 1.35;
+        }
+
+        .carousel-credit a {
+            color: white;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .carousel-buttons {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .carousel-buttons button {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.52);
+            border-radius: 50%;
+            background: rgba(10, 25, 43, 0.56);
+            color: white;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .carousel-buttons button:hover {
+            background: rgba(10, 25, 43, 0.88);
+        }
+
+        .carousel-status {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* COMMON */
+
+        .business-section,
+        .size-section,
+        .why-section {
+            padding: 90px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 50px;
+        }
+
+        .section-heading span {
+            color: #1264ff;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            font-size: 38px;
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            color: #70798a;
+        }
+
+        /* BUSINESS CATEGORY */
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .category-card {
+            display: block;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid #e8ebf0;
+            transition: 0.3s;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .category-card-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .photo-credit {
+            display: block;
+            padding: 0 22px 16px;
+            color: #647084;
+            font-size: 11px;
+            line-height: 1.4;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .category-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card:focus-visible,
+        .category-card-link:focus-visible,
+        .photo-credit:focus-visible,
+        .support-link:focus-visible,
+        .nav-links a:focus-visible,
+        .nav-button:focus-visible,
+        .menu-toggle:focus-visible,
+        .hero-button:focus-visible,
+        .size-card:focus-visible {
+            outline: 3px solid #7da8ff;
+            outline-offset: 3px;
+        }
+
+        .category-image {
+            height: 185px;
+            overflow: hidden;
+            background: #e9eff7;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .category-card:hover .category-image img {
+            transform: scale(1.045);
+        }
+
+        .category-content {
+            padding: 22px;
+        }
+
+        .category-content h3 {
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .category-content p {
+            color: #737c8c;
+            font-size: 14px;
+        }
+
+        /* BUSINESS SIZE */
+
+        .size-section {
+            background: #eef5ff;
+        }
+
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .size-card {
+            width: 100%;
+            background: white;
+            padding: 35px 25px;
+            text-align: center;
+            border-radius: 16px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.3s;
+            color: inherit;
+            font: inherit;
+        }
+
+        .size-card:hover {
+            border-color: #1264ff;
+            transform: translateY(-5px);
+        }
+
+        .size-card.selected {
+            border-color: #1264ff;
+            background: #f8fbff;
+            box-shadow: 0 0 0 3px rgba(18, 100, 255, 0.1);
+        }
+
+        .size-icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .size-card h3 {
+            margin-bottom: 7px;
+        }
+
+        .size-card p {
+            color: #737c8c;
+            font-size: 14px;
+        }
+
+        .selection-message {
+            min-height: 26px;
+            margin-top: 22px;
+            color: #1554bf;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        /* BENEFITS */
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 30px 22px;
+            border-radius: 15px;
+            border: 1px solid #e7eaf0;
+        }
+
+        .benefit-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .benefit-card p {
+            color: #737c8c;
+            font-size: 14px;
+        }
+
+        .support-directory {
+            padding: 75px 7%;
+            background: #fff;
+        }
+
+        .support-links {
+            max-width: 1120px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .support-link {
+            display: block;
+            padding: 20px;
+            border: 1px solid #e7eaf0;
+            border-radius: 14px;
+            background: #fff;
+            color: #172033;
+            text-decoration: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .support-link:hover {
+            border-color: #b7ccff;
+            box-shadow: 0 12px 28px rgba(22, 57, 112, 0.09);
+            transform: translateY(-3px);
+        }
+
+        .support-link strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #1264ff;
+            font-size: 16px;
+        }
+
+        .support-link span {
+            color: #737c8c;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1100px) {
+            .hero {
+                min-height: 0;
+                grid-template-columns: 1fr;
+                padding-top: 54px;
+                gap: 32px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: grid;
+                margin-left: auto;
+            }
+
+            .navbar.menu-open .nav-links {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+                padding: 8px 7% 14px;
+                border-bottom: 1px solid #e8ebf0;
+                background: white;
+                box-shadow: 0 12px 20px rgba(15, 23, 42, 0.08);
+            }
+
+            .navbar.menu-open .nav-links a {
+                padding: 12px 0;
+                border-bottom: 1px solid #eef1f6;
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 50px;
+                gap: 36px;
+            }
+
+            .hero-content {
+                max-width: 760px;
+            }
+
+            .hero-carousel {
+                width: 100%;
+                height: 420px;
+                min-height: 0;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .benefit-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .support-links {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                min-height: 66px;
+                padding: 0 5%;
+                gap: 10px;
+            }
+
+            .nav-button {
+                display: none;
+            }
+
+            .hero {
+                min-height: 0;
+                padding: 45px 5%;
+            }
+
+            .hero h1 {
+                font-size: clamp(36px, 10vw, 42px);
+                letter-spacing: -1.5px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-carousel {
+                height: 330px;
+                min-height: 0;
+                border-radius: 18px;
+            }
+
+            .carousel-copy {
+                right: 18px;
+                bottom: 72px;
+                left: 18px;
+            }
+
+            .carousel-copy p {
+                font-size: 13px;
+            }
+
+            .carousel-credit {
+                max-width: 57%;
+                font-size: 9px;
+            }
+
+            .business-section,
+            .size-section,
+            .why-section,
+            .support-directory {
+                padding: 65px 5%;
+            }
+
+            .section-heading h2 {
+                font-size: 30px;
+            }
+
+            .category-grid,
+            .size-grid,
+            .benefit-grid,
+            .support-links {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .hero-carousel img {
+                transition: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="growhub-preferences.css">
+    <link rel="stylesheet" href="growhub-assistant.css">
+    <script src="growhub-api.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span>Grow</span> Hub
+        </div>
+
+        <div class="nav-links">
+            <a href="00-index.html" class="active">Home</a>
+            <a href="#businessSection">Sectors</a>
+            <a href="01-sector.html">Business support</a>
+            <a href="07-community.html">Community</a>
+            <a href="08-registration.html">Register</a>
+        </div>
+
+        <a href="08-registration.html" class="nav-button">
+            Register Business
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMenu()">
+            ☰
+        </button>
+
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Build in India.
+                <br>
+                <span>Grow with <em>the right support.</em></span>
+            </h1>
+
+            <p>
+                Explore schemes, finance, compliance and growth resources
+                made for India's manufacturers and small businesses.
+            </p>
+
+            <button class="hero-button" onclick="startJourney()">
+                Find Support For My Business →
+            </button>
+            <p class="independent-note">
+                Independent information resource · Not an official Government of India website
+            </p>
+
+        </div>
+
+
+        <div class="hero-carousel" aria-roledescription="carousel" aria-label="Business growth and industry">
+
+            <img
+                id="heroPhoto"
+                src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85"
+                alt="Modern business team collaborating in a professional workspace"
+                width="1400"
+                height="933"
+                fetchpriority="low">
+
+            <span class="chakra-mark" aria-hidden="true"></span>
+
+            <div class="carousel-copy" aria-live="off">
+
+                <span class="carousel-kicker" id="photoKicker">
+                    BUSINESS & INNOVATION
+                </span>
+
+                <h2 id="photoTitle">
+                    Ideas. Businesses. Growth.
+                </h2>
+
+                <p id="photoDescription">
+                    Modern businesses using better ideas, technology and opportunities to grow.
+                </p>
+
+            </div>
+
+            <div class="carousel-controls">
+
+                <span class="carousel-credit">
+                    Photo: <span id="photoCredit">Unsplash</span> ·
+                    <a id="photoSource"
+                       href="https://unsplash.com/"
+                       target="_blank"
+                       rel="noreferrer">
+                        source
+                    </a>
+                </span>
+
+                <span class="carousel-buttons">
+
+                    <button
+                        type="button"
+                        aria-label="Previous photo"
+                        onclick="changeHeroPhoto(-1)">
+                        ‹
+                    </button>
+
+                    <button
+                        type="button"
+                        id="carouselToggle"
+                        aria-label="Pause photo rotation"
+                        aria-pressed="false"
+                        onclick="toggleHeroRotation()">
+                        Ⅱ
+                    </button>
+
+                    <button
+                        type="button"
+                        aria-label="Next photo"
+                        onclick="changeHeroPhoto(1)">
+                        ›
+                    </button>
+
+                </span>
+
+            </div>
+
+            <span
+                class="carousel-status"
+                id="carouselStatus"
+                aria-live="polite">
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- BUSINESS SECTOR -->
+
+    <section class="business-section" id="businessSection">
+
+        <div class="section-heading">
+
+            <span>STEP 01</span>
+
+            <h2>
+                What type of business do you run?
+            </h2>
+
+            <p>
+                Select your business sector to discover
+                relevant support.
+            </p>
+
+        </div>
+
+
+        <div class="category-grid">
+
+
+            <!-- AGRICULTURE -->
+
+            <a class="category-card"
+               href="01-sector.html"
+               onclick="selectSector('Agriculture')">
+
+                <div class="category-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=480&q=80"
+                        alt="Large green agricultural field"
+                        width="480"
+                        height="185"
+                        loading="lazy"
+                        decoding="async">
+
+                </div>
+
+                <div class="category-content">
+
+                    <h3>🌾 Agriculture</h3>
+
+                    <p>
+                        Farming, dairy, food production and rural businesses.
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- MANUFACTURING -->
+
+            <article class="category-card">
+
+                <a class="category-card-link"
+                   href="01-sector.html"
+                   onclick="selectSector('Manufacturing')">
+
+                    <div class="category-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=480&q=80"
+                            alt="Worker operating modern manufacturing equipment"
+                            width="480"
+                            height="185"
+                            loading="lazy"
+                            decoding="async">
+
+                    </div>
+
+                    <div class="category-content">
+
+                        <h3>🏭 Manufacturing</h3>
+
+                        <p>
+                            Factories, production units and small industries.
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </article>
+
+
+            <!-- RETAIL -->
+
+            <a class="category-card"
+               href="01-sector.html"
+               onclick="selectSector('Retail')">
+
+                <div class="category-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=480&q=80"
+                        alt="Modern retail store interior"
+                        width="480"
+                        height="185"
+                        loading="lazy"
+                        decoding="async">
+
+                </div>
+
+                <div class="category-content">
+
+                    <h3>🛍️ Retail</h3>
+
+                    <p>
+                        Shops, stores and local retail businesses.
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- FOOD -->
+
+            <a class="category-card"
+               href="01-sector.html"
+               onclick="selectSector('Food & Restaurant')">
+
+                <div class="category-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=480&q=80"
+                        alt="Modern restaurant interior"
+                        width="480"
+                        height="185"
+                        loading="lazy"
+                        decoding="async">
+
+                </div>
+
+                <div class="category-content">
+
+                    <h3>🍽️ Food & Restaurant</h3>
+
+                    <p>
+                        Restaurants, cafés, food outlets and catering.
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- SERVICES -->
+
+            <a class="category-card"
+               href="01-sector.html"
+               onclick="selectSector('Services')">
+
+                <div class="category-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=480&q=80"
+                        alt="Professional business team working together"
+                        width="480"
+                        height="185"
+                        loading="lazy"
+                        decoding="async">
+
+                </div>
+
+                <div class="category-content">
+
+                    <h3>💼 Services</h3>
+
+                    <p>
+                        Professional, personal and local service businesses.
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            <!-- TECHNOLOGY -->
+
+            <a class="category-card"
+               href="01-sector.html"
+               onclick="selectSector('Technology')">
+
+                <div class="category-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=480&q=80"
+                        alt="Modern electronic circuit board"
+                        width="480"
+                        height="185"
+                        loading="lazy"
+                        decoding="async">
+
+                </div>
+
+                <div class="category-content">
+
+                    <h3>💻 Technology</h3>
+
+                    <p>
+                        IT services, startups and technology businesses.
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function toggleMenu() {
+
+            const navbar =
+                document.querySelector(".navbar");
+
+            const menuButton =
+                document.querySelector(".menu-toggle");
+
+            const isExpanded =
+                menuButton.getAttribute("aria-expanded") === "true";
+
+
+            navbar.classList.toggle(
+                "menu-open",
+                !isExpanded
+            );
+
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(!isExpanded)
+            );
+
+
+            menuButton.setAttribute(
+                "aria-label",
+                isExpanded
+                    ? "Open navigation menu"
+                    : "Close navigation menu"
+            );
+
+
+            menuButton.textContent =
+                isExpanded ? "☰" : "×";
+        }
+
+
+        /* HERO CAROUSEL */
+
+        const heroPhotos = [
+
+            {
+                src: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85",
+
+                width: 1400,
+                height: 933,
+
+                alt:
+                    "Modern business team collaborating in a professional workspace",
+
+                title:
+                    "Ideas. Businesses. Growth.",
+
+                description:
+                    "Modern businesses using better ideas, technology and opportunities to grow.",
+
+                credit:
+                    "Unsplash",
+
+                source:
+                    "https://unsplash.com/"
+            },
+
+
+            {
+                src: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=85",
+
+                width: 1400,
+                height: 933,
+
+                alt:
+                    "Worker operating modern manufacturing equipment",
+
+                title:
+                    "Modern Manufacturing",
+
+                description:
+                    "Technology and skilled work helping businesses build better products.",
+
+                credit:
+                    "Unsplash",
+
+                source:
+                    "https://unsplash.com/"
+            },
+
+
+            {
+                src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85",
+
+                width: 1400,
+                height: 933,
+
+                alt:
+                    "Large green agricultural field under a bright sky",
+
+                title:
+                    "Agriculture & Opportunity",
+
+                description:
+                    "Better resources and support can help agricultural businesses grow.",
+
+                credit:
+                    "Unsplash",
+
+                source:
+                    "https://unsplash.com/"
+            },
+
+
+            {
+                src: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=85",
+
+                width: 1400,
+                height: 933,
+
+                alt:
+                    "Modern retail store interior",
+
+                title:
+                    "Retail That Grows",
+
+                description:
+                    "From local stores to expanding brands, strong support creates opportunities.",
+
+                credit:
+                    "Unsplash",
+
+                source:
+                    "https://unsplash.com/"
+            },
+
+
+            {
+                src: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1400&q=85",
+
+                width: 1400,
+                height: 933,
+
+                alt:
+                    "Modern restaurant interior prepared for customers",
+
+                title:
+                    "Food & Hospitality",
+
+                description:
+                    "Helping food and hospitality businesses build stronger customer experiences.",
+
+                credit:
+                    "Unsplash",
+
+                source:
+                    "https://unsplash.com/"
+            },
+
+
+            {
+                src: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85",
+
+                width: 1400,
+                height: 933,
+
+                alt:
+                    "Close-up of a modern electronic circuit board",
+
+                title:
+                    "Technology & Innovation",
+
+                description:
+                    "Digital tools and technology can open new paths for small businesses.",
+
+                credit:
+                    "Unsplash",
+
+                source:
+                    "https://unsplash.com/"
+            },
+
+
+            {
+                src: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85",
+
+                width: 1400,
+                height: 933,
+
+                alt:
+                    "Organized warehouse with logistics and supply operations",
+
+                title:
+                    "Supply & Logistics",
+
+                description:
+                    "Efficient supply networks help businesses serve customers and expand.",
+
+                credit:
+                    "Unsplash",
+
+                source:
+                    "https://unsplash.com/"
+            },
+
+
+            {
+                src: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85",
+
+                width: 1400,
+                height: 933,
+
+                alt:
+                    "Professional team working together around a table",
+
+                title:
+                    "Collaboration Creates Growth",
+
+                description:
+                    "Strong business communities can turn ideas into practical opportunities.",
+
+                credit:
+                    "Unsplash",
+
+                source:
+                    "https://unsplash.com/"
+            }
+
+        ];
+
+
+        let activeHeroPhoto = 0;
+
+        let heroRotationTimer;
+
+        let heroRotationPaused =
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+        let photoLoadRequest = 0;
+
+
+        function showHeroPhoto(index) {
+
+            activeHeroPhoto =
+                (index + heroPhotos.length)
+                % heroPhotos.length;
+
+
+            const photo =
+                heroPhotos[activeHeroPhoto];
+
+
+            const carousel =
+                document.querySelector(".hero-carousel");
+
+
+            const image =
+                document.getElementById("heroPhoto");
+
+
+            const requestId =
+                ++photoLoadRequest;
+
+
+            carousel.classList.add(
+                "is-changing"
+            );
+
+
+            const nextImage =
+                new Image();
+
+
+            nextImage.onload = () => {
+
+                if (
+                    requestId !== photoLoadRequest
+                ) {
+                    return;
+                }
+
+
+                image.src =
+                    photo.src;
+
+
+                image.alt =
+                    photo.alt;
+
+
+                image.width =
+                    photo.width;
+
+
+                image.height =
+                    photo.height;
+
+
+                document.getElementById(
+                    "photoTitle"
+                ).textContent =
+                    photo.title;
+
+
+                document.getElementById(
+                    "photoDescription"
+                ).textContent =
+                    photo.description;
+
+
+                document.getElementById(
+                    "photoCredit"
+                ).textContent =
+                    photo.credit;
+
+
+                document.getElementById(
+                    "photoSource"
+                ).href =
+                    photo.source;
+
+
+                document.getElementById(
+                    "carouselStatus"
+                ).textContent =
+                    "Photo " +
+                    (activeHeroPhoto + 1) +
+                    " of " +
+                    heroPhotos.length +
+                    ": " +
+                    photo.title;
+
+
+                const finishTransition =
+                    () =>
+                        carousel.classList.remove(
+                            "is-changing"
+                        );
+
+
+                if (document.hidden) {
+
+                    finishTransition();
+
+                } else {
+
+                    requestAnimationFrame(
+                        finishTransition
+                    );
+
+                }
+
+            };
+
+
+            nextImage.onerror = () => {
+
+                if (
+                    requestId !== photoLoadRequest
+                ) {
+                    return;
+                }
+
+
+                carousel.classList.remove(
+                    "is-changing"
+                );
+
+
+                document.getElementById(
+                    "carouselStatus"
+                ).textContent =
+                    "Photo could not be loaded. Check your internet connection.";
+
+            };
+
+
+            nextImage.src =
+                photo.src;
+        }
+
+
+        function changeHeroPhoto(direction) {
+
+            showHeroPhoto(
+                activeHeroPhoto + direction
+            );
+
+            resetHeroRotation();
+        }
+
+
+        function startHeroRotation() {
+
+            window.clearInterval(
+                heroRotationTimer
+            );
+
+
+            if (
+                !heroRotationPaused &&
+                !document.hidden
+            ) {
+
+                heroRotationTimer =
+                    window.setInterval(
+                        () => {
+
+                            showHeroPhoto(
+                                activeHeroPhoto + 1
+                            );
+
+                        },
+                        6500
+                    );
+
+            }
+        }
+
+
+        function resetHeroRotation() {
+
+            startHeroRotation();
+
+        }
+
+
+        function toggleHeroRotation() {
+
+            heroRotationPaused =
+                !heroRotationPaused;
+
+
+            const button =
+                document.getElementById(
+                    "carouselToggle"
+                );
+
+
+            button.setAttribute(
+                "aria-pressed",
+                String(heroRotationPaused)
+            );
+
+
+            button.setAttribute(
+                "aria-label",
+                heroRotationPaused
+                    ? "Resume photo rotation"
+                    : "Pause photo rotation"
+            );
+
+
+            button.textContent =
+                heroRotationPaused
+                    ? "▶"
+                    : "Ⅱ";
+
+
+            startHeroRotation();
+        }
+
+
+        document.addEventListener(
+            "visibilitychange",
+            startHeroRotation
+        );
+
+
+        document
+            .querySelector(".hero-carousel")
+            .addEventListener(
+                "mouseenter",
+                () => {
+
+                    window.clearInterval(
+                        heroRotationTimer
+                    );
+
+                }
+            );
+
+
+        document
+            .querySelector(".hero-carousel")
+            .addEventListener(
+                "mouseleave",
+                startHeroRotation
+            );
+
+
+        document
+            .querySelector(".hero-carousel")
+            .addEventListener(
+                "focusin",
+                () => {
+
+                    window.clearInterval(
+                        heroRotationTimer
+                    );
+
+                }
+            );
+
+
+        document
+            .querySelector(".hero-carousel")
+            .addEventListener(
+                "focusout",
+                (event) => {
+
+                    if (
+                        !event.currentTarget.contains(
+                            event.relatedTarget
+                        )
+                    ) {
+
+                        startHeroRotation();
+
+                    }
+
+                }
+            );
+
+
+        if (!heroRotationPaused) {
+
+            startHeroRotation();
+
+        }
+
+
+        /* HERO BUTTON */
+
+        function startJourney() {
+
+            const section =
+                document.getElementById(
+                    "businessSection"
+                );
+
+
+            section.scrollIntoView({
+
+                behavior: "smooth"
+
+            });
+
+        }
+
+
+        /* SELECT BUSINESS SECTOR */
+
+        function selectSector(sector) {
+
+            localStorage.setItem(
+                "businessSector",
+                sector
+            );
+
+        }
+
+
+        /* CLOSE MOBILE MENU */
+
+        document
+            .querySelectorAll(".nav-links a")
+            .forEach((link) => {
+
+                link.addEventListener(
+                    "click",
+                    () => {
+
+                        const navbar =
+                            document.querySelector(
+                                ".navbar"
+                            );
+
+
+                        const menuButton =
+                            document.querySelector(
+                                ".menu-toggle"
+                            );
+
+
+                        navbar.classList.remove(
+                            "menu-open"
+                        );
+
+
+                        menuButton.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+
+                        menuButton.setAttribute(
+                            "aria-label",
+                            "Open navigation menu"
+                        );
+
+
+                        menuButton.textContent =
+                            "☰";
+
+                    }
+                );
+
+            });
+
+    </script>
+
+    <script src="growhub-preferences.js"></script>
+    <script src="growhub-assistant.js"></script>
+</body>
+</html>

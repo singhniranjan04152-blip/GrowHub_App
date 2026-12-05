@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Government Schemes | Grow Hub</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f6f8fc;
+            color: #172033;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 72px;
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            border-bottom: 1px solid #e6e9ef;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #1264ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #606a7b;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #1264ff;
+        }
+
+        .back-button {
+            text-decoration: none;
+            color: #1264ff;
+            font-weight: 700;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .page-hero {
+            background:
+                linear-gradient(
+                    110deg,
+                    rgba(10, 47, 110, 0.96),
+                    rgba(18, 100, 255, 0.82)
+                );
+
+            color: white;
+
+            padding: 65px 7%;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero-label {
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: 800;
+            opacity: 0.85;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(38px, 5vw, 58px);
+            margin: 12px 0;
+        }
+
+        .page-hero p {
+            font-size: 17px;
+            color: #e8efff;
+            line-height: 1.7;
+            max-width: 700px;
+        }
+
+
+        /* ================= SEARCH AREA ================= */
+
+        .search-section {
+            padding: 35px 7% 10px;
+        }
+
+        .search-box {
+            max-width: 1100px;
+            margin: auto;
+
+            display: flex;
+            gap: 15px;
+        }
+
+        .search-box input {
+            flex: 1;
+
+            padding: 16px 20px;
+
+            border: 1px solid #dce1e9;
+            border-radius: 10px;
+
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #1264ff;
+        }
+
+        .search-box button {
+            padding: 0 25px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: #1264ff;
+            color: white;
+
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+
+        /* ================= FILTER ================= */
+
+        .filter-section {
+            padding: 20px 7%;
+        }
+
+        .filter-buttons {
+            max-width: 1100px;
+            margin: auto;
+
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            border: 1px solid #dce2eb;
+            background: white;
+
+            padding: 9px 18px;
+
+            border-radius: 30px;
+
+            cursor: pointer;
+
+            color: #566174;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #1264ff;
+            color: white;
+            border-color: #1264ff;
+        }
+
+
+        /* ================= SCHEMES ================= */
+
+        .schemes-section {
+            padding: 35px 7% 90px;
+        }
+
+        .schemes-grid {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+
+        /* ================= SCHEME CARD ================= */
+
+        .scheme-card {
+            background: white;
+
+            border: 1px solid #e5e9f0;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            transition: 0.3s;
+        }
+
+        .scheme-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.09);
+
+            border-color: #bcd1ff;
+        }
+
+        .scheme-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+
+            margin-bottom: 20px;
+        }
+
+        .scheme-icon {
+            width: 58px;
+            height: 58px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #edf4ff;
+
+            border-radius: 14px;
+
+            font-size: 28px;
+        }
+
+        .scheme-tag {
+            background: #e9f8ef;
+            color: #168344;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .scheme-card h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .scheme-card > p {
+            color: #6d7687;
+
+            line-height: 1.7;
+
+            font-size: 14px;
+
+            margin-bottom: 22px;
+        }
+
+
+        /* ================= DETAILS ================= */
+
+        .scheme-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+
+            margin-bottom: 25px;
+        }
+
+        .detail {
+            background: #f7f9fc;
+
+            padding: 12px;
+
+            border-radius: 8px;
+        }
+
+        .detail span {
+            display: block;
+
+            color: #7b8493;
+
+            font-size: 12px;
+
+            margin-bottom: 3px;
+        }
+
+        .detail strong {
+            font-size: 14px;
+        }
+
+
+        /* ================= BUTTON ================= */
+
+        .scheme-button {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border-radius: 9px;
+            border: 1px solid #1264ff;
+            background: white;
+            color: #1264ff;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .scheme-button:hover {
+            background: #1264ff;
+            color: white;
+        }
+
+
+        /* ================= NOTICE ================= */
+
+        .notice {
+            max-width: 1100px;
+
+            margin: 35px auto 0;
+
+            background: #fff8e6;
+
+            border: 1px solid #f2dfaa;
+
+            border-radius: 12px;
+
+            padding: 18px 20px;
+
+            color: #715b1c;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #111827;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 45px 7%;
+        }
+
+        .footer-logo {
+            font-size: 22px;
+            font-weight: 800;
+
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #aeb6c4;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 800px) {
+
+            .nav-links {
+                gap: 12px;
+                justify-content: center;
+            }
+
+            .schemes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .page-hero {
+                padding: 50px 5%;
+            }
+
+            .search-section,
+            .filter-section,
+            .schemes-section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                padding: 14px;
+            }
+
+            .scheme-details {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+    <link rel="stylesheet" href="growhub-preferences.css">
+    <link rel="stylesheet" href="growhub-assistant.css">
+    <script src="growhub-api.js"></script>
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <span>Grow</span> Hub
+        </div>
+
+        <div class="nav-links">
+
+            <a href="00-index.html">
+                Home
+            </a>
+            <a href="01-sector.html">
+                Business Support
+            </a>
+            <a href="07-community.html">
+                Community
+            </a>
+            <a href="08-registration.html">
+                Register
+            </a>
+
+        </div>
+
+        <a href="01-sector.html" class="back-button">
+            ← Back
+        </a>
+
+    </nav>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="page-hero">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                GOVERNMENT SUPPORT
+            </div>
+
+            <h1>
+                Government Schemes
+            </h1>
+
+            <p>
+                Browse official government programmes for finance, registration,
+                procurement, startups, street vendors and traditional artisans.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SEARCH ================= -->
+
+    <section class="search-section">
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search schemes by name, benefit or business type..."
+            >
+
+            <button type="button" id="searchButton">
+                Search
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FILTER ================= -->
+
+    <section class="filter-section">
+
+        <div class="filter-buttons">
+
+            <button
+                class="filter-btn active"
+                data-category="all">
+                All
+            </button>
+
+            <button
+                class="filter-btn"
+                data-category="loan">
+                Financial Support
+            </button>
+
+            <button
+                class="filter-btn"
+                data-category="subsidy">
+                Subsidy
+            </button>
+
+            <button
+                class="filter-btn"
+                data-category="startup">
+                Startup
+            </button>
+
+            <button
+                class="filter-btn"
+                data-category="msme">
+                MSME
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SCHEMES ================= -->
+
+    <section class="schemes-section">
+
+        <div class="schemes-grid" id="schemesGrid">
+            <p role="status">Loading verified resource information...</p>
+
+            <div
+                class="scheme-card"
+                data-category="loan"
+                data-search="business financial loan small business">
+
+                <div class="scheme-top">
+
+                    <div class="scheme-icon">
+                        💰
+                    </div>
+
+                    <div class="scheme-tag">
+                        Financial Support
+                    </div>
+
+                </div>
+
+                <h2>
+                    Business Finance Support
+                </h2>
+
+                <p>
+                    Financial assistance programs can help
+                    eligible small businesses obtain funding
+                    for starting, expanding or improving
+                    their business.
+                </p>
+
+                <div class="scheme-details">
+
+                    <div class="detail">
+                        <span>Suitable For</span>
+                        <strong>Small Businesses</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Support</span>
+                        <strong>Financial Assistance</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Application</span>
+                        <strong>Official Portal</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Status</span>
+                        <strong>Check Eligibility</strong>
+                    </div>
+
+                </div>
+
+                <button
+                    class="scheme-button"
+                    onclick="showInfo('Business Finance Support')">
+                    View Scheme
+                </button>
+
+            </div>
+
+
+            <!-- SCHEME 2 -->
+
+            <div
+                class="scheme-card"
+                data-category="subsidy"
+                data-search="subsidy technology machinery equipment">
+
+                <div class="scheme-top">
+
+                    <div class="scheme-icon">
+                        ⚙️
+                    </div>
+
+                    <div class="scheme-tag">
+                        Subsidy
+                    </div>
+
+                </div>
+
+                <h2>
+                    Technology & Equipment Support
+                </h2>
+
+                <p>
+                    Support programs may help eligible
+                    businesses adopt better equipment,
+                    technology and production methods.
+                </p>
+
+                <div class="scheme-details">
+
+                    <div class="detail">
+                        <span>Suitable For</span>
+                        <strong>Eligible Enterprises</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Support</span>
+                        <strong>Technology Assistance</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Purpose</span>
+                        <strong>Business Improvement</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Eligibility</span>
+                        <strong>Scheme Specific</strong>
+                    </div>
+
+                </div>
+
+                <button
+                    class="scheme-button"
+                    onclick="showInfo('Technology & Equipment Support')">
+                    View Scheme
+                </button>
+
+            </div>
+
+
+            <!-- SCHEME 3 -->
+
+            <div
+                class="scheme-card"
+                data-category="startup"
+                data-search="startup new business entrepreneurship">
+
+                <div class="scheme-top">
+
+                    <div class="scheme-icon">
+                        🚀
+                    </div>
+
+                    <div class="scheme-tag">
+                        Startup
+                    </div>
+
+                </div>
+
+                <h2>
+                    Entrepreneurship Support
+                </h2>
+
+                <p>
+                    Programs for entrepreneurs may provide
+                    financial assistance, training,
+                    mentoring or other business support.
+                </p>
+
+                <div class="scheme-details">
+
+                    <div class="detail">
+                        <span>Suitable For</span>
+                        <strong>New Entrepreneurs</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Support</span>
+                        <strong>Training & Support</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Purpose</span>
+                        <strong>Business Development</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Eligibility</span>
+                        <strong>Scheme Specific</strong>
+                    </div>
+
+                </div>
+
+                <button
+                    class="scheme-button"
+                    onclick="showInfo('Entrepreneurship Support')">
+                    View Scheme
+                </button>
+
+            </div>
+
+
+            <!-- SCHEME 4 -->
+
+            <div
+                class="scheme-card"
+                data-category="msme"
+                data-search="msme registration business support enterprise">
+
+                <div class="scheme-top">
+
+                    <div class="scheme-icon">
+                        🏢
+                    </div>
+
+                    <div class="scheme-tag">
+                        MSME
+                    </div>
+
+                </div>
+
+                <h2>
+                    MSME Business Support
+                </h2>
+
+                <p>
+                    Explore government support available
+                    to eligible micro, small and medium
+                    enterprises.
+                </p>
+
+                <div class="scheme-details">
+
+                    <div class="detail">
+                        <span>Suitable For</span>
+                        <strong>MSMEs</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Support</span>
+                        <strong>Business Benefits</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Purpose</span>
+                        <strong>Enterprise Growth</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Eligibility</span>
+                        <strong>Check Requirements</strong>
+                    </div>
+
+                </div>
+
+                <button
+                    class="scheme-button"
+                    onclick="showInfo('MSME Business Support')">
+                    View Scheme
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- NOTICE -->
+
+        <div class="notice">
+
+            <strong>Important:</strong>
+            Resource descriptions are summaries, not eligibility decisions.
+            Programme availability, criteria, benefits and lender terms may change.
+            Confirm the latest details on each linked official portal before applying.
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        const schemesGrid = document.getElementById("schemesGrid");
+        const schemesSearch = document.getElementById("searchInput");
+        const categoryButtons = document.querySelectorAll(".filter-btn");
+        let activeCategory = "all";
+        let schemeRecords = [];
+        schemesGrid.replaceChildren();
+
+        function renderSchemes() {
+            const query = schemesSearch.value.trim().toLowerCase();
+            const filtered = schemeRecords.filter((scheme) => {
+                const matchesCategory = activeCategory === "all" ||
+                    scheme.category === activeCategory;
+                const searchContent = [scheme.title, scheme.summary, scheme.audience, scheme.support]
+                    .flatMap((text) => [text, window.growHubTranslate?.(text) || text])
+                    .join(" ")
+                    .toLowerCase();
+                const matchesSearch = searchContent.includes(query);
+                return matchesCategory && matchesSearch;
+            });
+
+            schemesGrid.replaceChildren();
+            if (!filtered.length) {
+                const emptyState = document.createElement("p");
+                emptyState.textContent = "No official resources match this search and filter.";
+                schemesGrid.append(emptyState);
+                return;
+            }
+
+            for (const scheme of filtered) {
+                const card = document.createElement("article");
+                card.className = "scheme-card";
+                const top = document.createElement("div");
+                top.className = "scheme-top";
+                const icon = document.createElement("div");
+                icon.className = "scheme-icon";
+                icon.textContent = scheme.category === "startup" ? "🚀" :
+                    scheme.category === "subsidy" ? "🏛️" :
+                    scheme.category === "msme" ? "🏢" : "💼";
+                const tag = document.createElement("div");
+                tag.className = "scheme-tag";
+                tag.textContent = {
+                    loan: "Credit Support",
+                    subsidy: "Credit-linked Programme",
+                    startup: "Startup Resource",
+                    msme: "MSME Resource"
+                }[scheme.category];
+                top.append(icon, tag);
+
+                const title = document.createElement("h2");
+                title.textContent = scheme.title;
+                const summary = document.createElement("p");
+                summary.textContent = scheme.summary;
+                const details = document.createElement("div");
+                details.className = "scheme-details";
+
+                for (const [label, value] of [
+                    ["Suitable For", scheme.audience],
+                    ["Support", scheme.support]
+                ]) {
+                    const detail = document.createElement("div");
+                    detail.className = "detail";
+                    const caption = document.createElement("span");
+                    caption.textContent = label;
+                    const text = document.createElement("strong");
+                    text.textContent = value;
+                    detail.append(caption, text);
+                    details.append(detail);
+                }
+
+                const link = document.createElement("a");
+                link.className = "scheme-button";
+                link.href = scheme.officialUrl;
+                link.textContent = ["pradhan-mantri-mudra-yojana",
+                    "prime-ministers-employment-generation-programme"].includes(scheme.slug)
+                    ? "Find scheme on myScheme"
+                    : "Open Official Portal";
+                card.append(top, title, summary, details, link);
+                schemesGrid.append(card);
+            }
+        }
+
+        async function loadSchemes() {
+            try {
+                const response = await window.growHubApiFetch("/api/schemes", { cache: "no-store" });
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.error || "Scheme information is unavailable.");
+                }
+                schemeRecords = result.schemes;
+                renderSchemes();
+            } catch (error) {
+                schemesGrid.replaceChildren();
+                const message = document.createElement("p");
+                message.setAttribute("role", "status");
+                message.textContent = error instanceof TypeError
+                    ? "Cannot reach Grow Hub. Start the Node.js server with npm start, then reload this page."
+                    : error.message;
+                schemesGrid.append(message);
+            }
+        }
+
+        schemesSearch.addEventListener("input", renderSchemes);
+        document.getElementById("searchButton").addEventListener("click", renderSchemes);
+        categoryButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                activeCategory = button.dataset.category;
+                categoryButtons.forEach((item) => item.classList.toggle("active", item === button));
+                renderSchemes();
+            });
+        });
+        window.addEventListener("growhub:languagechange", renderSchemes);
+        loadSchemes();
+
+    </script>
+
+    <script src="growhub-preferences.js"></script>
+    <script src="growhub-assistant.js"></script>
+</body>
+</html>

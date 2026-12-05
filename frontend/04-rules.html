@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Rules | Grow Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* Navbar */
+        nav {
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #374151;
+            margin-left: 25px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        /* Main */
+        .container {
+            width: 86%;
+            max-width: 1150px;
+            margin: 45px auto;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .intro h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #6b7280;
+        }
+
+        /* Search */
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 500px;
+            max-width: 90%;
+            padding: 14px 18px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #2563eb;
+        }
+
+        /* Rules Grid */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .rule-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            background: #eff6ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .rule-card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .rule-card p {
+            color: #6b7280;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .rule-card button {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 10px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .rule-card button:hover {
+            background: #1d4ed8;
+        }
+
+        /* Important Notice */
+        .notice {
+            margin-top: 40px;
+            background: #fff7ed;
+            border-left: 5px solid #f97316;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .notice h3 {
+            margin-bottom: 8px;
+            color: #c2410c;
+        }
+
+        .notice p {
+            color: #7c2d12;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Back Button */
+        .back-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #111827;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background: #374151;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            color: #d1d5db;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .rules-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                padding: 0 4%;
+            }
+
+            nav a {
+                margin-left: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                height: auto;
+                padding: 18px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 92%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="growhub-preferences.css">
+    <link rel="stylesheet" href="growhub-assistant.css">
+    <script src="growhub-api.js"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Grow Hub</div>
+
+        <div>
+            <a href="00-index.html">Home</a>
+            <a href="01-sector.html">Support</a>
+            <a href="07-community.html">Community</a>
+            <a href="08-registration.html">Register</a>
+        </div>
+    </nav>
+
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Government Rules & Compliance</h1>
+
+        <p>
+            Understand the important registrations, licences, taxes and
+            compliance requirements that may apply to your business.
+        </p>
+    </section>
+
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <div class="intro">
+            <h2>Important Business Requirements</h2>
+
+            <p>
+                Find basic information about common rules and registrations
+                required while starting or running a business.
+            </p>
+        </div>
+
+
+        <!-- Search -->
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search rules, GST, licence, registration..."
+                onkeyup="searchRules()"
+            >
+        </div>
+
+
+        <!-- Rules -->
+        <div class="rules-grid" id="rulesGrid">
+
+            <div class="rule-card">
+                <div class="icon">📋</div>
+
+                <h3>Business Registration</h3>
+
+                <p>
+                    Learn about different business structures and registrations
+                    that may be required for your business.
+                </p>
+
+                <button onclick="showInfo('Business Registration')">
+                    Learn More
+                </button>
+            </div>
+
+
+            <div class="rule-card">
+                <div class="icon">🧾</div>
+
+                <h3>GST & Tax</h3>
+
+                <p>
+                    Understand basic GST registration, taxation and
+                    compliance requirements applicable to businesses.
+                </p>
+
+                <button onclick="showInfo('GST & Tax')">
+                    Learn More
+                </button>
+            </div>
+
+
+            <div class="rule-card">
+                <div class="icon">📜</div>
+
+                <h3>Business Licences</h3>
+
+                <p>
+                    Some businesses may require specific licences,
+                    permissions or registrations before starting operations.
+                </p>
+
+                <button onclick="showInfo('Business Licences')">
+                    Learn More
+                </button>
+            </div>
+
+
+            <div class="rule-card">
+                <div class="icon">🏢</div>
+
+                <h3>MSME Registration</h3>
+
+                <p>
+                    Explore MSME-related registration and understand how
+                    formal registration can help eligible businesses.
+                </p>
+
+                <button onclick="showInfo('MSME Registration')">
+                    Learn More
+                </button>
+            </div>
+
+
+            <div class="rule-card">
+                <div class="icon">👷</div>
+
+                <h3>Labour Rules</h3>
+
+                <p>
+                    Businesses with employees may need to follow applicable
+                    labour, employment and workplace requirements.
+                </p>
+
+                <button onclick="showInfo('Labour Rules')">
+                    Learn More
+                </button>
+            </div>
+
+
+            <div class="rule-card">
+                <div class="icon">🏪</div>
+
+                <h3>Local Permissions</h3>
+
+                <p>
+                    Depending on location and business activity, local
+                    authorities may require additional permissions.
+                </p>
+
+                <button onclick="showInfo('Local Permissions')">
+                    Learn More
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- Notice -->
+        <div class="notice">
+            <h3>⚠ Important</h3>
+
+            <p>
+                Rules, taxes, licences and eligibility requirements can vary
+                depending on business type, location and government policies.
+                Always verify the latest information through the relevant
+                official government portal before taking any action.
+            </p>
+        </div>
+
+
+        <!-- Back -->
+        <div class="back-section">
+            <a href="01-sector.html" class="back-btn">
+                ← Back to Business Support
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <script>
+
+        function searchRules() {
+
+            let searchText =
+                document.getElementById("searchInput")
+                .value
+                .toLowerCase();
+
+            let cards =
+                document.querySelectorAll(".rule-card");
+
+            cards.forEach(function(card) {
+
+                let content =
+                    card.innerText.toLowerCase();
+
+                if (content.includes(searchText)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+        }
+
+
+        function showInfo(ruleName) {
+            const officialPortals = {
+                "Business Registration": "https://www.mca.gov.in/",
+                "GST & Tax": "https://www.gst.gov.in/",
+                "Business Licences": "https://www.nsws.gov.in/",
+                "MSME Registration": "https://udyamregistration.gov.in/",
+                "Labour Rules": "https://shramsuvidha.gov.in/",
+                "Local Permissions": "https://www.nsws.gov.in/"
+            };
+            const url = officialPortals[ruleName];
+            if (!url) {
+                throw new Error(`No official resource is configured for ${ruleName}.`);
+            }
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+    </script>
+
+    <script src="growhub-preferences.js"></script>
+    <script src="growhub-assistant.js"></script>
+</body>
+</html>

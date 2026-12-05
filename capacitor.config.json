@@ -1,0 +1,22 @@
+{
+  "appId": "com.growhub.app",
+  "appName": "Grow Hub",
+  "webDir": "frontend",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "launchAutoHide": true,
+      "backgroundColor": "#f7f8fa"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#f7f8fa"
+    }
+  }
+}

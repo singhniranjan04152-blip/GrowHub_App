@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Other Opportunities | Grow Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* Navbar */
+        nav {
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #374151;
+            margin-left: 25px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* Main */
+        .container {
+            width: 86%;
+            max-width: 1150px;
+            margin: 45px auto;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .intro h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #6b7280;
+        }
+
+        /* Search */
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 500px;
+            max-width: 90%;
+            padding: 14px 18px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-box input:focus {
+            border-color: #2563eb;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        .filter-btn {
+            border: none;
+            background: white;
+            color: #374151;
+            padding: 10px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .filter-btn:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* Opportunity Grid */
+        .opportunity-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .opportunity-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .opportunity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .icon {
+            width: 55px;
+            height: 55px;
+            background: #eff6ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .opportunity-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .opportunity-card p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4338ca;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .opportunity-link {
+            display: inline-block;
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 10px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .opportunity-link:hover {
+            background: #1d4ed8;
+        }
+
+        .opportunity-card[hidden] {
+            display: none;
+        }
+
+        /* Notice */
+        .notice {
+            margin-top: 40px;
+            background: #fff7ed;
+            border-left: 5px solid #f97316;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .notice h3 {
+            color: #c2410c;
+            margin-bottom: 8px;
+        }
+
+        .notice p {
+            color: #7c2d12;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Back */
+        .back-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #111827;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background: #374151;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            color: #d1d5db;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .opportunity-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                padding: 0 4%;
+            }
+
+            nav a {
+                margin-left: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                height: auto;
+                padding: 18px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .opportunity-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 92%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="growhub-preferences.css">
+    <link rel="stylesheet" href="growhub-assistant.css">
+    <script src="growhub-api.js"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Grow Hub</div>
+
+        <div>
+            <a href="00-index.html">Home</a>
+            <a href="01-sector.html">Support</a>
+            <a href="07-community.html">Community</a>
+            <a href="08-registration.html">Register</a>
+        </div>
+    </nav>
+
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Other Opportunities</h1>
+
+        <p>
+            Discover opportunities that can help your business
+            grow, improve, connect and reach new markets.
+        </p>
+    </section>
+
+
+    <!-- Main -->
+    <div class="container">
+
+        <div class="intro">
+            <h2>Explore Business Opportunities</h2>
+
+            <p>
+                Find useful opportunities beyond loans and government schemes.
+            </p>
+        </div>
+
+
+        <!-- Search -->
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search opportunities..."
+                autocomplete="off"
+                aria-label="Search opportunities"
+            >
+        </div>
+
+
+        <!-- Filters -->
+        <div class="filters">
+
+            <button class="filter-btn" type="button" data-category="all" aria-pressed="true">
+                All
+            </button>
+
+            <button class="filter-btn" type="button" data-category="funding" aria-pressed="false">
+                Funding
+            </button>
+
+            <button class="filter-btn" type="button" data-category="market" aria-pressed="false">
+                Market
+            </button>
+
+            <button class="filter-btn" type="button" data-category="training" aria-pressed="false">
+                Training
+            </button>
+
+            <button class="filter-btn" type="button" data-category="digital" aria-pressed="false">
+                Digital
+            </button>
+
+        </div>
+
+
+        <!-- Opportunity Cards -->
+        <div class="opportunity-grid" id="opportunityGrid">
+
+
+            <div class="opportunity-card" data-category="funding">
+
+                <div class="icon">💰</div>
+
+                <span class="tag">Funding</span>
+
+                <h3>Grants & Financial Opportunities</h3>
+
+                <p>
+                    Explore grants, financial assistance and other
+                    opportunities that may support business growth.
+                </p>
+
+                <a class="opportunity-link" href="https://www.myscheme.gov.in/">
+                    Find schemes on myScheme
+                </a>
+
+            </div>
+
+
+            <div class="opportunity-card" data-category="market">
+
+                <div class="icon">🏪</div>
+
+                <span class="tag">Market</span>
+
+                <h3>Government Tenders</h3>
+
+                <p>
+                    Learn about opportunities for businesses to participate
+                    in government procurement and tenders.
+                </p>
+
+                <a class="opportunity-link" href="https://eprocure.gov.in/eprocure/app">
+                    Open government tenders
+                </a>
+
+            </div>
+
+
+            <div class="opportunity-card" data-category="market">
+
+                <div class="icon">🌎</div>
+
+                <span class="tag">Market</span>
+
+                <h3>Market Expansion</h3>
+
+                <p>
+                    Discover ways to reach new customers, markets and
+                    potential business opportunities.
+                </p>
+
+                <a class="opportunity-link" href="https://www.trade.gov.in/pages/home">
+                    Open Trade Connect
+                </a>
+
+            </div>
+
+
+            <div class="opportunity-card" data-category="training">
+
+                <div class="icon">🎓</div>
+
+                <span class="tag">Training</span>
+
+                <h3>Skill & Business Training</h3>
+
+                <p>
+                    Find training programs that can improve business,
+                    technical and entrepreneurial skills.
+                </p>
+
+                <a class="opportunity-link" href="https://www.skillindiadigital.gov.in/">
+                    Open Skill India Digital Hub
+                </a>
+
+            </div>
+
+
+            <div class="opportunity-card" data-category="digital">
+
+                <div class="icon">💻</div>
+
+                <span class="tag">Digital</span>
+
+                <h3>Digital Business Adoption</h3>
+
+                <p>
+                    Explore opportunities to adopt digital tools,
+                    online payments, e-commerce and business technology.
+                </p>
+
+                <a class="opportunity-link" href="https://ondc.org/">
+                    Explore ONDC
+                </a>
+
+            </div>
+
+
+            <div class="opportunity-card" data-category="market">
+
+                <div class="icon">🤝</div>
+
+                <span class="tag">Market</span>
+
+                <h3>Exhibitions & Networking</h3>
+
+                <p>
+                    Find exhibitions, trade events and networking
+                    opportunities where businesses can connect and grow.
+                </p>
+
+                <a class="opportunity-link" href="https://www.itpo.gov.in/">
+                    Visit official ITPO site
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Notice -->
+        <div class="notice">
+
+            <h3>⚠ Important</h3>
+
+            <p>
+                Opportunities, eligibility requirements and application
+                deadlines can change. Before applying, verify the latest
+                information through the relevant official government or
+                authorized organization website.
+            </p>
+
+        </div>
+
+
+        <!-- Back -->
+        <div class="back-section">
+
+            <a href="01-sector.html" class="back-btn">
+                ← Back to Business Support
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <script>
+
+        const opportunitySearch = document.getElementById("searchInput");
+        const opportunityCards = [...document.querySelectorAll(".opportunity-card")];
+        const opportunityFilters = [...document.querySelectorAll(".filter-btn[data-category]")];
+        const originalCardText = new Map(
+            opportunityCards.map((card) => [card, card.innerText.toLowerCase()])
+        );
+        let activeOpportunityCategory = "all";
+
+        function updateOpportunityResults() {
+            const query = opportunitySearch.value.trim().toLocaleLowerCase();
+            const translate = window.growHubTranslate || ((text) => text);
+
+            for (const card of opportunityCards) {
+                const originalText = originalCardText.get(card);
+                const translatedText = translate(originalText).toLocaleLowerCase();
+                const matchesCategory = activeOpportunityCategory === "all" ||
+                    card.dataset.category === activeOpportunityCategory;
+                const matchesSearch = !query ||
+                    originalText.includes(query) ||
+                    translatedText.includes(query) ||
+                    card.innerText.toLocaleLowerCase().includes(query);
+                card.hidden = !(matchesCategory && matchesSearch);
+            }
+        }
+
+        opportunitySearch.addEventListener("input", updateOpportunityResults);
+        opportunityFilters.forEach((button) => {
+            button.addEventListener("click", () => {
+                activeOpportunityCategory = button.dataset.category;
+                opportunityFilters.forEach((filter) => {
+                    filter.setAttribute("aria-pressed", String(filter === button));
+                });
+                updateOpportunityResults();
+            });
+        });
+        window.addEventListener("growhub:languagechange", updateOpportunityResults);
+
+    </script>
+
+    <script src="growhub-preferences.js"></script>
+    <script src="growhub-assistant.js"></script>
+</body>
+</html>

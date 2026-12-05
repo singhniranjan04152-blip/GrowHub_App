@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Business Loans | Grow Hub</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(180deg, #f5f8ff 0%, #eef4ff 100%);
+            color: #172033;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 72px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            border-bottom: 1px solid #e5e9f0;
+            box-shadow: 0 6px 24px rgba(17, 24, 39, 0.04);
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #1264ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #606a7b;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #1264ff;
+        }
+
+        .back-button {
+            text-decoration: none;
+            color: #1264ff;
+            font-weight: 700;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .page-hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at top left, rgba(255,255,255,0.18), transparent 30%),
+                linear-gradient(
+                    110deg,
+                    rgba(10, 47, 110, 0.97),
+                    rgba(18, 100, 255, 0.82) 48%,
+                    rgba(15, 96, 230, 0.9)
+                );
+
+            color: white;
+
+            padding: 65px 7% 105px;
+        }
+
+        .page-hero::after {
+            content: "";
+            position: absolute;
+            inset: auto -10% -42% auto;
+            width: 420px;
+            height: 420px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            transform: rotate(18deg);
+        }
+
+        .hero-label {
+            position: relative;
+            display: inline-block;
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: 800;
+            opacity: 0.9;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 999px;
+            padding: 8px 14px;
+        }
+
+        .page-hero h1 {
+            position: relative;
+            font-size: clamp(40px, 5vw, 58px);
+            margin: 18px 0 14px;
+            line-height: 1.08;
+        }
+
+        .page-hero p {
+            position: relative;
+            max-width: 720px;
+
+            color: #e8efff;
+
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+
+        /* ================= FILTER AREA ================= */
+
+        .filter-area {
+            max-width: 1100px;
+
+            margin: -46px auto 10px;
+
+            padding: 0 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .filter-box {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+
+            border: 1px solid #e4e8ef;
+            box-shadow: 0 20px 50px rgba(20, 53, 136, 0.12);
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr 1fr;
+
+            gap: 20px;
+        }
+
+        .filter-group label {
+            display: block;
+
+            font-size: 13px;
+
+            color: #697386;
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+        }
+
+        .filter-group select {
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #dce1e9;
+
+            border-radius: 8px;
+
+            background: white;
+
+            font-size: 14px;
+
+            outline: none;
+        }
+
+        .filter-group select:focus {
+            border-color: #1264ff;
+        }
+
+
+        /* ================= LOANS ================= */
+
+        .loans-section {
+            padding: 40px 7% 90px;
+        }
+
+        .loan-grid {
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+        .bank-directory {
+            max-width: 1100px;
+            margin: 55px auto 0;
+        }
+
+        .bank-directory h2 {
+            margin-bottom: 10px;
+            font-size: clamp(24px, 4vw, 32px);
+            color: #1b2438;
+        }
+
+        .bank-directory > p {
+            margin-bottom: 22px;
+            color: #6d7687;
+            line-height: 1.6;
+            max-width: 760px;
+        }
+
+        .bank-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .bank-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 22px 20px;
+            border: 1px solid #e4e8ef;
+            border-radius: 18px;
+            background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+            box-shadow: 0 10px 24px rgba(17, 24, 39, 0.03);
+            transition: 0.25s ease;
+        }
+
+        .bank-card:hover {
+            transform: translateY(-4px);
+            border-color: #bfd5ff;
+            box-shadow: 0 16px 30px rgba(18, 100, 255, 0.08);
+        }
+
+        .bank-card h3 {
+            font-size: 18px;
+            color: #172033;
+        }
+
+        .bank-card p {
+            flex: 1;
+            color: #6d7687;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .bank-card .bank-kind {
+            color: #1264ff;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-block;
+            background: #edf4ff;
+            padding: 6px 10px;
+            border-radius: 999px;
+        }
+
+        .bank-card a {
+            margin-top: 7px;
+            color: #1264ff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        body.growhub-dark .bank-directory .bank-card {
+            background: linear-gradient(180deg, #1f2937 0%, #172033 100%);
+            border-color: #475569;
+        }
+
+        body.growhub-dark .bank-card h3,
+        body.growhub-dark .bank-card p {
+            color: #e5e7eb !important;
+        }
+
+
+        /* ================= LOAN CARD ================= */
+
+        .loan-card {
+            display: flex;
+            flex-direction: column;
+
+            background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+
+            border: 1px solid #e4e8ef;
+
+            border-radius: 20px;
+
+            padding: 24px 22px 20px;
+
+            transition: 0.28s ease;
+
+            box-shadow: 0 8px 22px rgba(18, 100, 255, 0.04);
+        }
+
+        body.growhub-dark .loan-grid .loan-card {
+            background: linear-gradient(180deg, #1f2937 0%, #172033 100%);
+            border-color: #475569;
+        }
+
+        body.growhub-dark .loan-card h2,
+        body.growhub-dark .loan-card > p,
+        body.growhub-dark .loan-detail strong {
+            color: #e5e7eb !important;
+        }
+
+        .loan-card:hover {
+            transform: translateY(-6px);
+
+            box-shadow: 0 22px 40px rgba(18, 100, 255, 0.12);
+
+            border-color: #bcd1ff;
+        }
+
+        .bank-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 18px;
+        }
+
+        .bank-logo {
+            width: 58px;
+            height: 58px;
+
+            border-radius: 16px;
+
+            background: linear-gradient(135deg, #edf4ff 0%, #dfeeff 100%);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 28px;
+
+            box-shadow: inset 0 0 0 1px rgba(18, 100, 255, 0.05);
+        }
+
+        .loan-type {
+            background: linear-gradient(135deg, #eafaf0 0%, #dff6e9 100%);
+
+            color: #147a45;
+
+            padding: 7px 12px;
+
+            border-radius: 999px;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.02em;
+        }
+
+        .loan-card h2 {
+            font-size: 22px;
+
+            margin-bottom: 10px;
+
+            color: #1b2438;
+        }
+
+        .loan-card > p {
+            color: #6d7687;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* ================= LOAN DETAILS ================= */
+
+        .loan-details {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+
+            margin-bottom: 22px;
+        }
+
+        .loan-detail {
+            background: #f8faff;
+
+            border: 1px solid #edf1f6;
+
+            padding: 13px 12px;
+
+            border-radius: 10px;
+        }
+
+        .loan-detail span {
+            display: block;
+
+            color: #7b8493;
+
+            font-size: 12px;
+
+            margin-bottom: 5px;
+
+            font-weight: 700;
+        }
+
+        .loan-detail strong {
+            font-size: 14px;
+
+            color: #172033;
+        }
+
+
+        /* ================= BUTTON ================= */
+
+        .loan-actions {
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: auto;
+        }
+
+        .loan-button {
+            flex: 1;
+
+            padding: 13px 12px;
+
+            border-radius: 10px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            text-align: center;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: all 0.2s ease;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+        .primary-button {
+            background: linear-gradient(135deg, #1264ff 0%, #0d4dd2 100%);
+
+            color: white;
+
+            border: 1px solid #1264ff;
+
+            box-shadow: 0 10px 18px rgba(18, 100, 255, 0.2);
+        }
+
+        .primary-button:hover {
+            background: linear-gradient(135deg, #0f58dc 0%, #0a3ca7 100%);
+
+            transform: translateY(-1px);
+        }
+
+        .secondary-button {
+            background: white;
+
+            color: #1264ff;
+
+            border: 1px solid #b9cdfb;
+        }
+
+        .secondary-button:hover {
+            background: #edf4ff;
+
+            transform: translateY(-1px);
+        }
+
+        .loan-button:focus-visible,
+        .bank-card a:focus-visible {
+            outline: 3px solid #76a6ff;
+            outline-offset: 3px;
+        }
+
+
+        /* ================= NOTE ================= */
+
+        .loan-note {
+            max-width: 1100px;
+
+            margin: 35px auto 0;
+
+            background: #fff8e6;
+
+            border: 1px solid #f2dfaa;
+
+            border-radius: 12px;
+
+            padding: 18px 20px;
+
+            color: #715b1c;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #111827;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 45px 7%;
+        }
+
+        .footer-logo {
+            font-size: 22px;
+
+            font-weight: 800;
+
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #aeb6c4;
+        }
+
+        .copyright {
+            margin-top: 20px;
+
+            font-size: 13px;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1050px) {
+
+            .navbar {
+                height: auto;
+                min-height: 72px;
+                flex-wrap: wrap;
+                gap: 12px;
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .navbar .growhub-preferences {
+                order: 2;
+                margin-left: auto;
+            }
+
+            .navbar .back-button {
+                order: 3;
+            }
+
+            .nav-links {
+                order: 4;
+                width: 100%;
+                gap: 16px;
+                justify-content: center;
+                margin-left: 0;
+            }
+
+        }
+
+        @media (max-width: 850px) {
+
+            .filter-box {
+                grid-template-columns: 1fr;
+            }
+
+            .loan-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bank-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .page-hero {
+                padding: 50px 5%;
+            }
+
+            .loans-section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .bank-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-area {
+                padding: 0 5%;
+            }
+
+            .loan-details {
+                grid-template-columns: 1fr;
+            }
+
+            .loan-actions {
+                flex-direction: column;
+            }
+        }
+
+    </style>
+    <link rel="stylesheet" href="growhub-preferences.css">
+    <link rel="stylesheet" href="growhub-assistant.css">
+    <script src="growhub-api.js"></script>
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <span>Grow</span> Hub
+        </div>
+
+        <div class="nav-links">
+
+            <a href="00-index.html">
+                Home
+            </a>
+            <a href="01-sector.html">
+                Business Support
+            </a>
+            <a href="07-community.html">
+                Community
+            </a>
+            <a href="08-registration.html">
+                Register
+            </a>
+
+        </div>
+
+        <a href="01-sector.html" class="back-button">
+            ← Back
+        </a>
+
+    </nav>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="page-hero">
+
+        <div class="hero-label">
+            BUSINESS FINANCING
+        </div>
+
+        <h1>
+            Business Credit & Support
+        </h1>
+
+        <p>
+            Explore official credit and credit-linked support programmes.
+            Check each programme's eligibility and contact a participating
+            lender through the linked official portal.
+        </p>
+
+    </section>
+
+
+    <!-- ================= FILTER ================= -->
+
+    <section class="filter-area">
+
+        <div class="filter-box">
+
+            <div class="filter-group">
+
+                <label>
+                    Resource Type
+                </label>
+
+                <select id="purposeFilter"
+                        onchange="filterLoans()">
+
+                    <option value="all">
+                        All support types
+                    </option>
+
+                    <option value="loan">
+                        Credit support
+                    </option>
+
+                    <option value="subsidy">
+                        Credit-linked programme
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="filter-group">
+
+                <label>
+                    Programme
+                </label>
+
+                <select id="programmeFilter"
+                        onchange="filterLoans()">
+
+                    <option value="all">
+                        All programmes
+                    </option>
+
+                    <option value="mudra">
+                        MUDRA
+                    </option>
+
+                    <option value="pm-svanidhi">
+                        PM SVANidhi
+                    </option>
+
+                    <option value="pm-vishwakarma">
+                        PM Vishwakarma
+                    </option>
+
+                    <option value="pmeg">
+                        PMEGP
+                    </option>
+
+                    <option value="guarantee">
+                        Credit Guarantee
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= LOANS ================= -->
+
+    <section class="loans-section">
+
+        <div class="loan-grid" id="loanGrid">
+            <p role="status">Loading verified credit-support resources...</p>
+
+            <div class="loan-card"
+                 data-purpose="working"
+                 data-amount="small"
+                 data-stage="existing">
+
+                <div class="bank-header">
+
+                    <div class="bank-logo">
+                        🏦
+                    </div>
+
+                    <div class="loan-type">
+                        Business Loan
+                    </div>
+
+                </div>
+
+                <h2>
+                    Bank Business Loan
+                </h2>
+
+                <p>
+                    Financing option for eligible small
+                    businesses requiring funds for working
+                    capital and business needs.
+                </p>
+
+                <div class="loan-details">
+
+                    <div class="loan-detail">
+                        <span>Loan Amount</span>
+                        <strong>Up to ₹5 Lakh*</strong>
+                    </div>
+
+                    <div class="loan-detail">
+                        <span>Interest Rate</span>
+                        <strong>Check Official Bank</strong>
+                    </div>
+
+                    <div class="loan-detail">
+                        <span>Tenure</span>
+                        <strong>Scheme Specific</strong>
+                    </div>
+
+                    <div class="loan-detail">
+                        <span>Purpose</span>
+                        <strong>Working Capital</strong>
+                    </div>
+
+                </div>
+
+                <div class="loan-actions">
+
+                    <a href="#"
+                       class="loan-button primary-button"
+                       onclick="showBankMessage(event)">
+                        View Details
+                    </a>
+
+                    <a href="#"
+                       class="loan-button secondary-button">
+                        Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- BANK 2 -->
+
+            <div class="loan-card"
+                 data-purpose="equipment"
+                 data-amount="medium"
+                 data-stage="existing">
+
+                <div class="bank-header">
+
+                    <div class="bank-logo">
+                        🏦
+                    </div>
+
+                    <div class="loan-type">
+                        Equipment Loan
+                    </div>
+
+                </div>
+
+                <h2>
+                    Equipment Financing
+                </h2>
+
+                <p>
+                    Financing option for eligible businesses
+                    looking to purchase machinery, equipment
+                    or other business assets.
+                </p>
+
+                <div class="loan-details">
+
+                    <div class="loan-detail">
+                        <span>Loan Amount</span>
+                        <strong>₹5–25 Lakh*</strong>
+                    </div>
+
+                    <div class="loan-detail">
+                        <span>Interest Rate</span>
+                        <strong>Check Official Bank</strong>
+                    </div>
+
+                    <div class="loan-detail">
+                        <span>Tenure</span>
+                        <strong>Scheme Specific</strong>
+                    </div>
+
+                    <div class="loan-detail">
+                        <span>Purpose</span>
+                        <strong>Equipment</strong>
+                    </div>
+
+                </div>
+
+                <div class="loan-actions">
+
+                    <a href="#"
+                       class="loan-button primary-button"
+                       onclick="showBankMessage(event)">
+                        View Details
+                    </a>
+
+                    <a href="#"
+                       class="loan-button secondary-button">
+                        Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- BANK 3 -->
+
+            <div class="loan-card"
+                 data-purpose="expansion"
+                 data-amount="large"
+                 data-stage="growing">
+
+                <div class="bank-header">
+
+                    <div class="bank-logo">
+                        🏦
+                    </div>
+
+                    <div class="loan-type">
+                        Expansion
+                    </div>
+
+                </div>
+
+                <h2>
+                    Business Expansion Loan
+                </h2>
+
+                <p>
+                    Financing designed for eligible
+                    businesses planning expansion,
+                    additional infrastructure or growth.
+                </p>
+
+                <div class="loan-details">
+
+                    <div class="loan-detail">
+                        <span>Loan Amount</span>
+                        <strong>Above ₹25 Lakh*</strong>
+                    </div>
+
+                    <div class="loan-detail">
+                        <span>Interest Rate</span>
+                        <strong>Check Official Bank</strong>
+                    </div>
+
+                    <div class="loan-detail">
+                        <span>Tenure</span>
+                        <strong>Scheme Specific</strong>
+                    </div>
+
+                    <div class="loan-detail">
+                        <span>Purpose</span>
+                        <strong>Expansion</strong>
+                    </div>
+
+                </div>
+
+                <div class="loan-actions">
+
+                    <a href="#"
+                       class="loan-button primary-button"
+                       onclick="showBankMessage(event)">
+                        View Details
+                    </a>
+
+                    <a href="#"
+                       class="loan-button secondary-button">
+                        Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- BANK 4 -->
+
+            <div class="loan-card"
+                 data-purpose="working"
+                 data-amount="medium"
+                 data-stage="starting">
+
+                <div class="bank-header">
+
+                    <div class="bank-logo">
+                        🏦
+                    </div>
+
+                    <div class="loan-type">
+                        MSME Finance
+                    </div>
+
+                </div>
+
+                <h2>
+                    Small Business Finance
+                </h2>
+
+                <p>
+                    Financing option that may be suitable
+                    for eligible entrepreneurs and small
+                    businesses.
+                </p>
+
+                <div class="loan-details">
+
+                    <div class="loan-detail">
+                        <span>Loan Amount</span>
+                        <strong>₹5–25 Lakh*</strong>
+                    </div>
+
+                    <div class="loan-detail">
+                        <span>Interest Rate</span>
+                        <strong>Check Official Bank</strong>
+                    </div>
+
+                    <div class="loan-detail">
+                        <span>Tenure</span>
+                        <strong>Scheme Specific</strong>
+                    </div>
+
+                    <div class="loan-detail">
+                        <span>Purpose</span>
+                        <strong>Business Needs</strong>
+                    </div>
+
+                </div>
+
+                <div class="loan-actions">
+
+                    <a href="#"
+                       class="loan-button primary-button"
+                       onclick="showBankMessage(event)">
+                        View Details
+                    </a>
+
+                    <a href="#"
+                       class="loan-button secondary-button">
+                        Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <section class="bank-directory" aria-labelledby="bankDirectoryTitle">
+            <h2 id="bankDirectoryTitle">Compare official bank options</h2>
+            <p>
+                Browse MSME and business finance information directly from public and private
+                sector banks. Product availability, eligibility, rates and approval are decided
+                by each bank; Grow Hub does not offer or approve loans.
+            </p>
+            <div class="bank-grid" id="bankGrid" aria-live="polite">
+                <p role="status">Loading official bank websites...</p>
+            </div>
+        </section>
+
+        <!-- NOTE -->
+
+        <div class="loan-note">
+
+            <strong>Important:</strong>
+            These are government credit-support resources, not bank offers or loan approvals.
+            Amounts, eligibility and lender terms vary. Confirm current information with
+            the official programme portal and participating lender before applying.
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        const loanGrid = document.getElementById("loanGrid");
+        const loanControls = [
+            document.getElementById("purposeFilter"),
+            document.getElementById("programmeFilter")
+        ];
+        const bankGrid = document.getElementById("bankGrid");
+        loanGrid.replaceChildren();
+        bankGrid.replaceChildren();
+
+        async function loadLoanResources() {
+            try {
+                const [schemeResponse, bankResponse] = await Promise.all([
+                    window.growHubApiFetch("/api/schemes?financing=true", { cache: "no-store" }),
+                    window.growHubApiFetch("/api/banks", { cache: "no-store" })
+                ]);
+                const [schemeResult, bankResult] = await Promise.all([
+                    schemeResponse.json(),
+                    bankResponse.json()
+                ]);
+                if (!schemeResponse.ok) {
+                    throw new Error(schemeResult.error || "Credit-support resources are unavailable.");
+                }
+
+                loanGrid.replaceChildren();
+                for (const scheme of schemeResult.schemes) {
+                    const card = document.createElement("article");
+                    card.className = "loan-card";
+                    card.dataset.purpose = scheme.category;
+                    card.dataset.stage = scheme.slug.includes("mudra") ? "mudra" :
+                        scheme.slug.includes("svanidhi") ? "pm-svanidhi" :
+                        scheme.slug.includes("vishwakarma") ? "pm-vishwakarma" :
+                        scheme.slug.includes("pmeg") ? "pmeg" :
+                        scheme.slug.includes("credit-guarantee") ? "guarantee" : "other";
+
+                    const heading = document.createElement("div");
+                    heading.className = "bank-header";
+                    const icon = document.createElement("div");
+                    icon.className = "bank-logo";
+                    icon.textContent = scheme.category === "subsidy" ? "🏛️" : "🏦";
+                    const category = document.createElement("div");
+                    category.className = "loan-type";
+                    category.textContent = scheme.category === "subsidy" ? "Credit-linked Support" : "Credit Support";
+                    heading.append(icon, category);
+
+                    const title = document.createElement("h2");
+                    title.textContent = scheme.title;
+                    const description = document.createElement("p");
+                    description.textContent = scheme.summary;
+                    const details = document.createElement("div");
+                    details.className = "loan-details";
+                    for (const [label, value] of [
+                        ["Suitable For", scheme.audience],
+                        ["Support", scheme.support],
+                        ["Interest / Amount", "Confirm with official portal and lender"],
+                        ["Application", "Eligibility and approval conditions apply"]
+                    ]) {
+                        const detail = document.createElement("div");
+                        detail.className = "loan-detail";
+                        const caption = document.createElement("span");
+                        caption.textContent = label;
+                        const text = document.createElement("strong");
+                        text.textContent = value;
+                        detail.append(caption, text);
+                        details.append(detail);
+                    }
+
+                    const actions = document.createElement("div");
+                    actions.className = "loan-actions";
+                    const link = document.createElement("a");
+                    link.className = "loan-button primary-button";
+                    link.href = scheme.officialUrl;
+                    link.textContent = ["pradhan-mantri-mudra-yojana",
+                        "prime-ministers-employment-generation-programme"].includes(scheme.slug)
+                        ? "Find scheme on myScheme"
+                        : "Open Official Portal";
+                    actions.append(link);
+                    card.append(heading, title, description, details, actions);
+                    loanGrid.append(card);
+                }
+                filterLoans();
+
+                if (!bankResponse.ok) {
+                    throw new Error(bankResult.error || "Official bank options are unavailable.");
+                }
+                renderBanks(bankResult.banks);
+            } catch (error) {
+                const message = document.createElement("p");
+                message.setAttribute("role", "status");
+                message.textContent = error instanceof TypeError
+                    ? "Cannot reach Grow Hub. Start the Node.js server with npm start, then reload this page."
+                    : error.message;
+                if (!loanGrid.children.length) loanGrid.append(message);
+                if (!bankGrid.children.length) bankGrid.append(message.cloneNode(true));
+            }
+        }
+
+        function renderBanks(banks) {
+            bankGrid.replaceChildren();
+            for (const bank of banks) {
+                const card = document.createElement("article");
+                card.className = "bank-card";
+                const kind = document.createElement("span");
+                kind.className = "bank-kind";
+                kind.textContent = bank.kind;
+                const title = document.createElement("h3");
+                title.textContent = bank.name;
+                const description = document.createElement("p");
+                description.textContent = bank.description;
+                const link = document.createElement("a");
+                link.href = bank.officialUrl;
+                link.textContent = "Visit official bank site ↗";
+                card.append(kind, title, description, link);
+                bankGrid.append(card);
+            }
+        }
+
+        function filterLoans() {
+            const [category, programme] = loanControls.map((control) => control.value);
+            for (const card of loanGrid.querySelectorAll(".loan-card")) {
+                card.hidden = !(
+                    (category === "all" || category === card.dataset.purpose) &&
+                    (programme === "all" ||
+                        card.dataset.stage.includes(programme) ||
+                        (programme === "guarantee" && card.dataset.stage.includes("credit-guarantee")))
+                );
+            }
+        }
+
+        loanControls.forEach((control) => control.addEventListener("change", filterLoans));
+        loadLoanResources();
+
+    </script>
+
+    <script src="growhub-preferences.js"></script>
+    <script src="growhub-assistant.js"></script>
+</body>
+</html>
